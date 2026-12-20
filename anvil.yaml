@@ -894,14 +894,44 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Free cybersecurity course with certificates: penetration testing, recon and vulnerability scanning, SQL injection,
-    XSS, access control, Active Directory, cloud, detection and incident response.'
-  logo_img: asset:icon-512.png
-  title: 'SoftOpSec: free penetration testing and cybersecurity course'
+  description: "Free cybersecurity course with certificates: pentesting, vulnerability scanning, SQL injection, XSS, Active Directory, cloud and incident response."
+  logo_img: "asset:icon-512.png"
+  title: "SoftOpSec: free penetration testing and cybersecurity course"
 name: SoftOpSec
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=573d593cd8"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/softopsec.json and run seo.py, not here) -->
+    <link rel="canonical" href="https://softopsec.yourupskill.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="free penetration testing course, ethical hacking course free, learn SQL injection, web application security course, vulnerability scanning tutorial, Active Directory pentesting, cloud security course free, incident response training, pentest report writing, cybersecurity certificate free">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SoftOpSec">
+    <meta property="og:title" content="SoftOpSec: free penetration testing and cybersecurity course">
+    <meta property="og:description" content="Free cybersecurity course with certificates: pentesting, vulnerability scanning, SQL injection, XSS, Active Directory, cloud and incident response.">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:url" content="https://softopsec.yourupskill.com/">
+    <meta property="og:image" content="https://softopsec.yourupskill.com/_/theme/og-image.png">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SoftOpSec: Learn how attacks really work, then stop them: free, deeply researched security training">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SoftOpSec: free penetration testing and cybersecurity course">
+    <meta name="twitter:description" content="Free cybersecurity course with certificates: pentesting, vulnerability scanning, SQL injection, XSS, Active Directory, cloud and incident response.">
+    <meta name="twitter:image" content="https://softopsec.yourupskill.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="SoftOpSec for AI assistants" href="https://softopsec.yourupskill.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://softopsec.yourupskill.com/#app", "name": "SoftOpSec", "url": "https://softopsec.yourupskill.com/", "description": "Free cybersecurity course with certificates: pentesting, vulnerability scanning, SQL injection, XSS, Active Directory, cloud and incident response.", "image": "https://softopsec.yourupskill.com/_/theme/og-image.png", "serviceType": "Learn how attacks really work, then stop them: free, deeply researched security training", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://softopsec.yourupskill.com/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "Beginners and career changers, developers who want to test their own apps, IT admins and SOC analysts moving into penetration testing, and leads who need to talk about security as a peer"}}, {"@type": "WebSite", "@id": "https://softopsec.yourupskill.com/#site", "url": "https://softopsec.yourupskill.com/", "name": "SoftOpSec", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <noscript><div class="seo-noscript">
+    <h1>SoftOpSec: free penetration testing and cybersecurity course</h1>
+    <p>Free cybersecurity course with certificates: pentesting, vulnerability scanning, SQL injection, XSS, Active Directory, cloud and incident response.</p>
+    <p>SoftOpSec (software operational security) is a free training and certification site for offensive and defensive cybersecurity. Ten programs (Security Foundations, Recon and Vulnerability Scanning, Web Security: Injection Flaws, Web Security: Access and Logic, Network and Active Directory Pentesting, Cloud Containers and Supply Chain, Social Engineering Wireless and Physical, Defense Detection and Response, Exploits Reversing and Malware, The Security Professional) take you from networking basics to Active Directory attack paths, cloud IAM, incident response and the pentest report clients act on. Each attack is taught as its root cause, how a tester confirms it, the evidence a report needs, and how to prevent and detect it.</p>
+    <p>Each module has a short, sourced briefing, spaced-repetition drills, &#x27;Solid move or red flag?&#x27; judgement calls and a written engagement scenario scored on a rubric. Six simulated in-browser labs cover password cracking times, an Nmap recon terminal, a SQL injection login, a stored XSS comment box, an IDOR invoice API and JWT forgery, all against fictional systems. 24 case files cover breaches from Equifax and SolarWinds to MOVEit, xz utils and Snowflake. The Report Clinic marks pentest findings and incident runbooks with sourced, rule-based notes, and Engagement Day runs one security engagement in four timed rounds. Final exams issue certificates with public verification codes. SoftOpSec is its own authority, not an accredited body or a vendor certification, and the certificates say so.</p>
+    <p>Who it's for: Beginners and career changers, developers who want to test their own apps, IT admins and SOC analysts moving into penetration testing, and leads who need to talk about security as a peer</p>
+    <h2>What it does</h2><ul><li>Ten programs, 40 modules, 360 drills and 50 challenges</li><li>Simulated labs: crack-time calculator, recon terminal, SQL injection, stored XSS, IDOR API, JWT forgery</li><li>24 sourced breach case files with what would have stopped them</li><li>Report Clinic: rule-based margin notes on pentest findings and incident runbooks</li><li>Threat Sense Check and Engagement Day, a timed four-round simulated engagement</li><li>Certificates with public verification codes, and the Certified Security Professional credential</li></ul>
+    <h2>Questions</h2><h3>Is SoftOpSec free?</h3><p>Yes. Every program, lab, drill, exam and certificate is free for now.</p><h3>Is the certificate accredited?</h3><p>No. SoftOpSec issues certificates on its own authority; they are not OSCP, CISSP or Security+. They list exactly what was completed and anyone can verify them.</p><h3>What does it teach?</h3><p>Networking, Linux and Windows, cryptography, OSINT, Nmap scanning, vulnerability management, pentest methodology, SQL injection, XSS, SSRF, IDOR, authentication, JWT and API security, Active Directory, privilege escalation, pivoting, cloud IAM, Kubernetes, supply chain attacks, DevSecOps, social engineering, wireless, physical and mobile security, hardening, detection engineering, incident response, threat hunting, memory corruption, reverse engineering, malware analysis, fuzzing, report writing, AI security, frameworks and regulation, and the security career.</p><h3>Is it legal to practise these attacks?</h3><p>Only on systems you own or have written permission to test. The labs are simulations of fictional systems, and every module explains scope and rules of engagement.</p><h3>Can I try it before signing up?</h3><p>Yes. Programs, briefings, labs, case files, the Library, the Threat Sense Check and the Report Clinic are open to everyone.</p>
+    <p><a href="https://softopsec.yourupskill.com/about">About SoftOpSec</a> &middot; <a href="https://softopsec.yourupskill.com/llms.txt">SoftOpSec for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. SoftOpSec needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0e1116">
     <meta name="apple-mobile-web-app-capable" content="yes">
