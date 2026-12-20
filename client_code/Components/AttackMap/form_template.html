@@ -1,0 +1,16 @@
+---
+custom_component: true
+toolbox_item:
+  title: Attack path replay (landing hero)
+  group: SoftOpSec
+help_text: |
+  The landing hero: a fictional company's network map. The attacker's path lights up in orange, one step at a time
+  (recon, SQL injection, a reused password, Kerberoasting, a bulk export), then each step turns blue as the defense
+  that stops it appears. Each step links to the module that teaches it. Drawn by PX.attackmap in
+  theme/assets/px-kit.js on show (reduced motion: the defended map, with a fade).
+---
+<div class="px-pipe-host">
+  <div class="px-pipe" anvil:dom-node="box">
+    <noscript>A network map of a fictional company: an attacker moves from the internet through a web app, a file server and the domain controller to the customer database in five steps, and each step is then stopped by a defense.</noscript>
+  </div>
+</div>

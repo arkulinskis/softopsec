@@ -1,0 +1,192 @@
+<anvil-form layout="SoftOpSec.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="lp">
+      <section class="lp-hero">
+        <div class="ui-wrap lp-hero-in">
+          <div class="lp-pitch">
+            <h1>Learn how attacks really work. Then stop them.</h1>
+            <p class="lead">A free, deeply researched course in offensive and defensive security: recon and vulnerability scanning, SQL injection and XSS, broken access control, Active Directory, cloud and supply chain, social engineering, exploit basics, detection and incident response. Hands-on labs, real breach case files, and certificates anyone can verify.</p>
+            <div class="lp-cta" anvil:name="guest_cta">
+              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#labs/sqli"><i class="ic ic-target"></i>Try the SQL injection lab</a>
+            </div>
+            <div class="lp-cta" anvil:name="member_cta">
+              <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Threat Sense Check</a>
+            </div>
+          </div>
+          <div class="lp-diagram">
+            <anvil-component type="SoftOpSec.Components.AttackMap" name="attackmap"></anvil-component>
+          </div>
+        </div>
+        <div class="ui-wrap">
+          <dl class="lp-facts">
+            <div><dt>Programs</dt><dd anvil:dom-node="n_tracks">10</dd></div>
+            <div><dt>Modules</dt><dd anvil:dom-node="n_modules">40</dd></div>
+            <div><dt>Drills</dt><dd anvil:dom-node="n_items">360</dd></div>
+            <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
+            <div><dt>Price</dt><dd>$0</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section lp-practice" id="practice">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Practise like a tester, not a reader</h2>
+          <p class="lp-sub">Three ways to test yourself the way a client, an interviewer and a real engagement will.</p>
+          <div class="lp-pr-grid">
+            <a class="lp-pr" href="#check">
+              <i class="ic ic-target"></i>
+              <b>Threat Sense Check</b>
+              <span>20 &ldquo;solid move or red flag?&rdquo; calls in about four minutes, no account needed. A score, a radar of your ten programs and the modules that close your gaps.</span>
+              <span class="go">Take the check <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#studio">
+              <i class="ic ic-pen"></i>
+              <b>Report Clinic</b>
+              <span>Write up a finding or an incident runbook and get sourced margin notes in a second: a vague title, a severity with no evidence, a fix that says &ldquo;sanitize input&rdquo;, a containment step with no owner.</span>
+              <span class="go">Open the clinic <i class="ic ic-arrow"></i></span>
+            </a>
+            <a class="lp-pr" href="#loop">
+              <i class="ic ic-briefcase"></i>
+              <b>Engagement Day</b>
+              <span>Run one authorized engagement in four timed rounds: scoping and recon, finding the way in, escalation, and the readout to the client&rsquo;s security lead.</span>
+              <span class="go">Plan your engagement <i class="ic ic-arrow"></i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="vs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Knowing the words versus doing the work</h2>
+          <p class="lp-sub">Interviewers and clients can tell the difference in one question. This course trains the right column.</p>
+          <div class="lp-vs" role="table" aria-label="What a beginner says versus what a security professional does">
+            <div class="lp-vs-row head" role="row"><span role="columnheader">Knows the words</span><span role="columnheader">Does the work</span><span role="columnheader" class="ui-sr">Where we teach it</span></div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Runs a vulnerability scanner and emails the 400-page PDF.</span>
+              <span role="cell" class="prod">Confirms which findings are real, ranks them by what attackers exploit today, and hands over the five that matter.</span>
+              <span role="cell"><a href="#tracks/rec">Recon and Scanning</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Says &ldquo;sanitize your inputs&rdquo; about SQL injection.</span>
+              <span role="cell" class="prod">Explains why string-built queries break, proves it safely, and asks for parameterized queries and a least-privilege database account.</span>
+              <span role="cell"><a href="#tracks/web">Injection Flaws</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Checks that the login page works.</span>
+              <span role="cell" class="prod">Logs in as two different customers and checks every object the API returns really belongs to the caller.</span>
+              <span role="cell"><a href="#tracks/wsa">Access and Logic</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Thinks a strong firewall keeps the domain safe.</span>
+              <span role="cell" class="prod">Knows how one cracked service account leads to the domain controller, and which settings break that path.</span>
+              <span role="cell"><a href="#tracks/net">Network and AD</a></span>
+            </div>
+            <div class="lp-vs-row" role="row">
+              <span role="cell" class="demo">Calls a breach &ldquo;sophisticated&rdquo;.</span>
+              <span role="cell" class="prod">Reads the incident report, names the initial access, the missed control and the detection that would have caught it.</span>
+              <span role="cell"><a href="#cases">Case files</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="how">
+        <div class="ui-wrap lp-how">
+          <div>
+            <h2 class="lp-h">How you learn here</h2>
+            <p class="lp-sub">Reading about attacks doesn&rsquo;t make you good at stopping them. Every module makes you recall, judge and decide.</p>
+            <ol class="lp-steps">
+              <li><b>Read a short briefing</b><span>How the weakness happens, how testers confirm it, how defenders prevent and detect it, with sources you can check.</span></li>
+              <li><b>Drill it</b><span>Recall cards and &ldquo;solid move or red flag?&rdquo; judgements, scheduled by spaced repetition so you keep them for months.</span></li>
+              <li><b>Take the challenge</b><span>A realistic engagement or incident at a fictional organisation. Write your plan, compare it with a senior tester&rsquo;s answer, score yourself on the rubric.</span></li>
+              <li><b>Pass the exam, get the certificate</b><span>Each program ends in a recall round and a capstone scenario. Certificates have a public verification link.</span></li>
+          </ol>
+          </div>
+          <figure class="lp-callcard" aria-label="Example drill">
+            <div class="cc-top"><span class="ui-badge accent"><i class="ic ic-scale"></i>Solid move or red flag?</span><span class="small muted">Recon and Scanning &middot; Active scanning</span></div>
+            <p class="cc-q">&ldquo;The client&rsquo;s cloud provider hosts their app, so I added the provider&rsquo;s IP range to my scan to be thorough.&rdquo;</p>
+            <div class="cc-a"><span class="ui-badge bad"><i class="ic ic-x"></i>Red flag</span>
+              <p>You may only test what the written scope names. The provider&rsquo;s shared infrastructure belongs to someone else: scanning it is unauthorized, whatever your intent. Ask the client to confirm the exact hosts, and follow the provider&rsquo;s testing policy.</p></div>
+            <figcaption class="small muted">One of 120 judgement calls across the programs.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-section" id="programs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Ten programs, from zero to professional</h2>
+          <p class="lp-sub">Start with Foundations: networking, operating systems and cryptography from the ground up, plus the law of hacking. Then take the specialist programs in the order your goal needs. Foundations plus any five earns the Certified Security Professional credential.</p>
+          <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="SoftOpSec.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="labs">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Labs you can try right now</h2>
+          <p class="lp-sub">No account, nothing to install, nothing real touched: six simulated targets you attack and then fix. Estimate how fast stolen passwords crack, map a network with Nmap, get past a login with SQL injection, make a stored XSS proof fire, read another customer&rsquo;s invoice, and forge a JSON Web Token.</p>
+          <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="SoftOpSec.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section" id="incidents">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Learn from real breaches</h2>
+          <p class="lp-sub">Twenty-four public incidents, from Equifax and SolarWinds to MOVEit, Change Healthcare and the xz utils backdoor: the way in, what failed, what it cost, and the lesson, checked against official reports.</p>
+          <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="SoftOpSec.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
+          <a class="ui-btn" href="#cases"><i class="ic ic-book"></i>All case files</a>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="certificate">
+        <div class="ui-wrap lp-cert">
+          <div class="lp-cert-txt">
+            <h2 class="lp-h">A certificate that says what you did</h2>
+            <p class="lp-sub">Every module, every drill learned, every challenge passed, and a final exam. Each certificate lists its modules and has a public verification page anyone can check.</p>
+            <label class="ui-field lp-verify"><span>Check a credential ID</span>
+              <div class="ui-row">
+                <anvil-component type="TextBox" name="code_box" prop:placeholder="e.g. SOS-WEB-2026-T4WX9N" prop:role='["lp-code"]'></anvil-component>
+                <anvil-component type="Button" name="verify_button" prop:text="Verify" prop:role='["btn", "btn-primary", "ic-shield"]'></anvil-component>
+              </div>
+            </label>
+            <p class="small muted">Honest note: SoftOpSec certificates are issued on our own authority. They aren&rsquo;t a university degree or an industry certification like OSCP or CISSP; their value is that they&rsquo;re hard to earn and easy to check.</p>
+          </div>
+          <div class="lp-cert-img">
+            <anvil-component type="SoftOpSec.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="honour">
+        <div class="ui-wrap">
+          <h2 class="lp-h">Recently certified</h2>
+          <anvil-component type="RepeatingPanel" name="honour_panel" prop:item_template="SoftOpSec.Items.HonourCard" prop:role='["lp-honour"]'></anvil-component>
+          <p class="muted" anvil:name="no_honour">The first graduates will appear here.</p>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="faq">
+        <div class="ui-wrap ui-narrow">
+          <h2 class="lp-h">Questions</h2>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>I know nothing about security or networking. Can I start here?</summary><p>Yes. Foundations starts from zero: how networks, Linux and Windows, and cryptography work, and the vocabulary every security conversation uses. Every new term is explained the first time it appears. Then the course goes as deep as a professional needs.</p></details>
+          <details class="lp-faq"><summary>Is this legal? Am I learning to hack?</summary><p>You are learning how attacks work so you can find and fix weaknesses, which is what penetration testers, security engineers and defenders do. Testing anything you don&rsquo;t own without written permission is a crime in most countries. The first module covers the law, scope and rules of engagement, every lab here is simulated, and the Library points to legal practice platforms.</p></details>
+          <details class="lp-faq"><summary>Will this get me a job in cybersecurity?</summary><p>It gives you the knowledge, the vocabulary and the judgement interviewers test, plus a verifiable certificate. Employers also look for hands-on proof: the last program shows how to build a home lab, practise on legal platforms, choose an industry certification such as Security+ or OSCP, and talk about your work.</p></details>
+          <details class="lp-faq"><summary>Is this just phishing awareness training?</summary><p>No. Social engineering is one program among ten, taught as an attack technique with the defenses that actually work. Most of the course is technical: recon, scanning, web application security, Active Directory, cloud, exploit basics, detection and response.</p></details>
+          <details class="lp-faq"><summary>What about AI?</summary><p>AI writes convincing phishing, speeds up exploit work and helps defenders triage. It also brings new weaknesses: prompt injection and over-trusted AI agents. A full module covers the OWASP Top 10 for LLM applications and what is real versus hype.</p></details>
+          <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all ten programs take about five months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
+          <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources: OWASP, NIST, MITRE ATT&amp;CK, CISA and NCSC advisories, vendor post-mortems, court and regulator documents, and the researchers who found the bugs. Every module lists its sources and the Library links to the originals.</p></details>
+        </div>
+      </section>
+
+      <section class="lp-section lp-last">
+        <div class="ui-wrap lp-band">
+          <div><h2>Every breach started with one small weakness.</h2><p>Learn to find them first. Start with Foundations: four modules, a few evenings.</p></div>
+          <a class="ui-btn primary lg" href="#auth/signup" anvil:name="band_guest">Start free</a>
+          <a class="ui-btn primary lg" href="#tracks/fnd" anvil:name="band_member">Open Foundations</a>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>
