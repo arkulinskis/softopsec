@@ -5,7 +5,7 @@ from ... import state
 
 
 class LoopFormat(LoopFormatTemplate):
-    """A Engagement Day format on #loop. item = a format from get_loops {id, title, company, blurb, minutes,
+    """An Engagement Day format on #loop. item = a format from get_loops {id, title, company, blurb, minutes,
     rounds: [{title, minutes, who, role}]}. Start raises x-start(fmt) on the panel."""
 
     def __init__(self, **properties):
