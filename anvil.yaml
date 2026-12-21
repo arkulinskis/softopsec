@@ -900,7 +900,7 @@ metadata:
 name: SoftOpSec
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=573d593cd8"></script>
+    <script src="_/theme/legal-kit.js?v=4fc20de5d9"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/softopsec.json and run seo.py, not here) -->
     <link rel="canonical" href="https://softopsec.yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
