@@ -69,6 +69,95 @@ SEO = {
  ],
  "free": True,
  "site": "https://softopsec.yourupskill.com",
+ "guides": [
+  {
+   "path": "/how-to-start-penetration-testing",
+   "title": "How to start in penetration testing: a beginner's path",
+   "description": "A realistic route into penetration testing: what to learn first, how to practise legally, what the job is really like, and which certificates employers know.",
+   "intro": [
+    "Penetration testers are paid to find weaknesses before criminals do, and to explain them so they get fixed. It is a good career for curious people, but it is rarely a first job in IT. The basics come first."
+   ],
+   "sections": [
+    {
+     "h2": "Permission comes first",
+     "paras": [
+      "Testing a system without permission is a crime in most countries, even if you mean well and break nothing. Practise only on systems you own, on training labs built for it, or within a written scope signed by the owner. Bug bounty programs publish their own rules: read them."
+     ]
+    },
+    {
+     "h2": "What to learn, in order",
+     "paras": [],
+     "table": {
+      "head": [
+       "Step",
+       "Learn",
+       "You are ready when you can"
+      ],
+      "rows": [
+       [
+        "1",
+        "Networks: IP, ports, DNS, HTTP",
+        "Explain what happens when you open a web page"
+       ],
+       [
+        "2",
+        "Linux and Windows basics",
+        "Work in a terminal without a guide"
+       ],
+       [
+        "3",
+        "A little Python or Bash",
+        "Automate a boring task"
+       ],
+       [
+        "4",
+        "Web security, starting with the OWASP Top 10",
+        "Explain a flaw's cause and its fix"
+       ],
+       [
+        "5",
+        "Active Directory and cloud identity",
+        "Draw how one weak account leads to others"
+       ],
+       [
+        "6",
+        "Report writing",
+        "Make a manager understand the risk in one paragraph"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "What the job is really like",
+     "paras": [
+      "Expect scoping calls, note-taking and a lot of writing. The report is what the client pays for: what you found, the evidence, how serious it is and how to fix it. Clear writers get asked back."
+     ]
+    },
+    {
+     "h2": "Certificates employers recognise",
+     "paras": [
+      "Security+ covers general foundations. OSCP is a hands-on exam that many penetration testing job ads mention. CISSP is for experienced professionals and requires years of work. None replaces being able to show your own lab notes and reports."
+     ]
+    },
+    {
+     "h2": "Practise in simulated labs",
+     "paras": [
+      "SoftOpSec is a free course with ten programs, from networking basics to the report. Its six labs, including a recon terminal, a SQL injection login and an IDOR API, are simulations of fictional systems, so practice is safe and legal. The Report Clinic marks your findings. Its certificates are its own, not accredited, and they say so."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do I need a degree to become a penetration tester?",
+     "Not always. Many come from system administration, development or support. Employers look for proof of skill: labs, write-ups and relevant experience."
+    ],
+    [
+     "How long does it take to learn?",
+     "It depends on where you start. With an IT background, many people study for months before a first junior role; from zero, expect longer."
+    ]
+   ]
+  }
+ ],
  "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
@@ -154,6 +243,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -325,9 +416,22 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list() + _hub_link(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
+
+
+def _hub_link():
+    """Apps that belong to a hub (portfolio.json): one plain link back to it."""
+    h, e = SEO.get("hub"), html.escape
+    return '<p>%s is part of <a href="%s">%s</a>: %s</p>\n' % (e(SEO["name"]), e(h[1]), e(h[0]), e(h[2])) if h else ""
 
 
 def _guide_list(o, skip=None):
