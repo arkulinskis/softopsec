@@ -11,10 +11,16 @@ from . import common as C
 from . import Curriculum as K
 
 
+def holder_of(r):
+    """The name on the certificate as issued, unless it was only made from an email address (before 2026-12-26)."""
+    u = C.live_user(r["user"])
+    return C.name_of(u) if C.from_email(r["holder"], u) else r["holder"]
+
+
 def cred_public(r):
     track = r["track"]
     t: dict = K.FELLOW if track == "fellow" else K.TRACK_BY_ID.get(track, {})
-    return {"code": r["code"], "holder": r["holder"], "track": track, "title": K.track_title(track),
+    return {"code": r["code"], "holder": holder_of(r), "track": track, "title": K.track_title(track),
             "credential": K.credential_name(track), "track_code": t.get("code", ""), "issued": C.iso(r["issued"]),
             "status": "revoked" if r["revoked"] else "valid", "demo": bool(r["is_demo"]),
             "outcomes": t.get("outcomes", []), "modules": [K.MODULES[m]["title"] for m in t.get("modules", [])]}

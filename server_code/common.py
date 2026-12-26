@@ -72,10 +72,19 @@ def require_admin():
     return u
 
 
+NO_NAME = "SoftOpSec member"
+
+
 def name_of(user):
-    if user is None:
-        return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    """The name this person typed, or a neutral word. Never built from the email address: others see it."""
+    typed = (user["display_name"] or "").strip() if user is not None else ""
+    return typed or NO_NAME
+
+
+def from_email(name, user):
+    """True if a stored name is only the start of the person's email address (older certificates could be)."""
+    return bool(name and user is not None and name.lower() == (user["email"] or "").split("@")[0].lower()
+                and name != (user["display_name"] or ""))
 
 
 def live_user(user):

@@ -134,13 +134,14 @@ def _plan(me):
 
 
 def _honour(limit):
+    from .Credentials import holder_of
     out, seen = [], set()
     for r in app_tables.credentials.search(tables.order_by("issued", ascending=False)):
         u = C.live_user(r["user"])
         if r["revoked"] or u is None or not u["honour_roll"] or u.get_id() in seen:
             continue
         seen.add(u.get_id())  # one line per person: their latest credential
-        out.append({"name": r["holder"], "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
+        out.append({"name": holder_of(r), "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
                     "track": r["track"], "code": r["code"], "issued": C.iso(r["issued"]), "demo": bool(r["is_demo"])})
         if len(out) >= limit:
             break
@@ -263,6 +264,19 @@ def score_points(points, n):
         points = []
     clean = [bool(points[i]) if i < len(points) else False for i in range(n)]
     return clean, int(round(100.0 * sum(clean) / n)) if n else 0
+
+
+@anvil.server.callable(require_user=True)
+def challenge_compare(challenge_id, answer):
+    """The model answer and the rubric, only once the learner has written something to compare."""
+    C.require_user()
+    ch = K.CHALLENGES.get(challenge_id)
+    if ch is None or not ch.get("module"):
+        return C.fail("That challenge doesn't exist.")
+    answer = C.text(answer, 6000, multiline=True)
+    if len(answer) < 40:
+        return C.fail("Write your decision first: at least a few sentences (40 characters).")
+    return C.ok(answer=answer, model=ch["model"], rubric=list(ch["rubric"]))
 
 
 @anvil.server.callable(require_user=True)

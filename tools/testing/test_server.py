@@ -68,7 +68,7 @@ def person(email, name=None, **kw):
 
 # ---------------------------------------------------------------------------------- accounts
 admin = person("admin@example.com", "The Admin")
-ana = person("ana@example.com", "Ana")
+ana = person("a.lima@example.com", "Ana")
 bob = person("bob@example.com")
 
 as_user(None)
@@ -81,7 +81,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never made from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -246,7 +246,11 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "fnd-toolkit", today))["first"] is True
 assert ok(call("mark_read", "fnd-toolkit", today))["first"] is False
 ch = ok(call("get_challenge", "ch-fnd-toolkit"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "fnd-toolkit"
+assert "model" not in ch["challenge"] and "rubric" not in ch["challenge"] and ch["challenge"]["criteria"] >= 4, "no answers before writing"
+assert ch["best"] == 0 and ch["module"]["id"] == "fnd-toolkit"
+bad(call("challenge_compare", "ch-fnd-toolkit", "short"))
+cmpd = ok(call("challenge_compare", "ch-fnd-toolkit", "I would get the owner's signature and a written scope first."))
+assert cmpd["model"] and len(cmpd["rubric"]) == ch["challenge"]["criteria"]
 bad(call("get_challenge", "cap-core"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-fnd-toolkit", "too short", [True]))
 low = ok(call("submit_challenge", "ch-fnd-toolkit", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
@@ -279,7 +283,7 @@ for mid in K.TRACK_BY_ID["fnd"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "fnd"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and "model" not in ex["capstone"] and "rubric" not in ex["capstone"]
 assert ok(call("get_exam", "fnd"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -287,7 +291,13 @@ bad(call("submit_exam", ex["exam_id"], ratings, "x" * 100, [True] * 5, True), "s
 as_user(ana)
 bad(call("submit_exam", ex["exam_id"], ratings, "x" * 100, [True] * 5, False), "honour code")
 bad(call("submit_exam", ex["exam_id"], {}, "x" * 100, [True] * 5, True), "every item rated")
-bad(call("submit_exam", ex["exam_id"], ratings, "short", [True] * 5, True), "scenario answer")
+bad(call("submit_exam", ex["exam_id"], ratings, "x" * 100, [True] * 5, True), "nothing handed in to compare yet")
+bad(call("exam_compare", ex["exam_id"], "short"), "scenario answer")
+one = ok(call("exam_compare", ex["exam_id"], "My plan for the first ninety days covers scope, evidence and the people to call. " * 2))
+assert one["model"] and one["rubric"] and ok(call("exam_compare", ex["exam_id"], "y" * 200))["answer"] == one["answer"], "the first answer counts"
+as_user(bob)
+bad(call("exam_compare", ex["exam_id"], "x" * 200), "someone else's exam")
+as_user(ana)
 half = dict(ratings)
 for k in list(half)[:4]:
     half[k] = False
@@ -300,6 +310,7 @@ for r in T.exams.search(user=ana):  # pretend the cooldown has passed
     r["finished"] = r["finished"] - dt.timedelta(hours=1)
 ex2 = ok(call("get_exam", "fnd"))
 assert ex2["state"] == "ready" and ex2["exam_id"] != ex["exam_id"]
+ok(call("exam_compare", ex2["exam_id"], "A complete answer to the capstone scenario with priorities and order. " * 2))
 res = ok(call("submit_exam", ex2["exam_id"], {i["id"]: True for i in ex2["items"]}, "A complete answer to the capstone scenario with priorities and order." * 2, [True] * 5, True, today))
 assert res["passed"] and res["code"].startswith("SOS-FND-") and res["fellow"] is None
 assert ok(call("get_exam", "fnd"))["state"] == "certified"
@@ -329,7 +340,7 @@ as_user(ana)
 assert denied("admin_credentials")
 as_user(admin)
 lst = call("admin_credentials", "ana")
-assert lst["total"] >= 5 and lst["items"][0]["email"] == "ana@example.com"
+assert lst["total"] >= 5 and lst["items"][0]["email"] == "a.lima@example.com"
 ok(call("admin_set_revoked", res["code"], True))
 assert call("get_credential", res["code"])["status"] == "revoked"
 bad(call("admin_set_revoked", "nope", True))

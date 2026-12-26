@@ -53,6 +53,7 @@ class Exam(ExamTemplate):
         px.set_text(n["r3n"], "%d\u2032" % d["retake_minutes"])
         px.set_text(n["r3"], "If you don't pass, you can sit it again after %d minutes." % d["retake_minutes"])
         n["not_now"].setAttribute("href", "#tracks/" + d["track"]["id"])
+        self.no_name.visible = not d.get("named")
         self._show("intro_part", *(["hist_part"] if d["history"] else []))
 
     def _honour(self, event):
@@ -86,7 +87,10 @@ class Exam(ExamTemplate):
         if len(self.answer) < 80:
             state.toast("Write at least a short paragraph (80 characters).", "error")
             return
-        c, n = self.d["capstone"], self.dom_nodes
+        c, n = state.call("exam_compare", self.d["exam_id"], self.answer), self.dom_nodes
+        if not c:
+            return
+        self.answer = c["answer"]  # the first answer handed in counts, also after a reload
         px.set_text(n["mine"], self.answer)
         px.set_text(n["model"], c["model"])
         self.rubric.items = c["rubric"]

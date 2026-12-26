@@ -91,8 +91,10 @@ def item_public(item_id):
 
 
 def challenge_public(ch):
+    """What the page gets before anything is written: no model answer, no rubric, only how many criteria there are.
+    They come from Learning.challenge_compare and Exams.exam_compare."""
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "director", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of")}
 
 
