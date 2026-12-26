@@ -151,7 +151,15 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   --shots list.
 - **Diagrams**: `PX.fig(name)`: content FIGS + generic ones in px-kit.js (director, judgement, strategy, influence,
   metrics, casefile, library, studio, riskplan and the six lab names). TRACK_FIG in client_code/px.py.
-- **Landing hero**: Components/AttackMap -> `PX.attackmap(el)` in px-kit.js (NODES, PATH of 5 steps with their module
+- **Practice** (#practice and the pages under it): server_code/Range.py holds the registry `ENGINES`; every kind is one
+  module `range_<kind>.py` with refs/free/meta/start/view/act/problems. The page only gets what `view` returns, so answers
+  stay on the server until the learner has decided. Client: Components/RangeStage + theme/assets/so-range.js
+  (`SO.mount`, elements built with textContent only). A new machine or shift: add it to the content module, then run
+  `python tools/testing/test_server.py` (it checks that every machine can be closed and that work still works).
+  Systems, firms and senders are invented; each machine names who signed and what is out of scope.
+- **3D office** (landing, #office, Home): Components/OfficeScene + theme/assets/so-office.js on `ND.stage`; the numbers come
+  from `range_office.py` (chances per door, cheapest way in). CSS prefix `so-`.
+- **Attack path** (landing, Learn from real breaches): Components/AttackMap -> `PX.attackmap(el)` in px-kit.js (NODES, PATH of 5 steps with their module
   ids; attack phase orange, then defend phase blue; Replay; reduced motion shows the final state). CSS `.am*` in app.css.
 - **Plans**: Plan.py (BACKGROUNDS new/dev/it/analyst/lead, GOALS pentest/appsec/defend/lead, ORDER per goal, WARMUP per
   background); developers start with the web programs after Foundations.

@@ -26,7 +26,7 @@
   }
   try {
     for (const h of ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/web', '#module/web-sqli', '#cases', '#cases/equifax',
-                     '#verify/SOS-WEB-2026-T4WX9N', '#certificate/SOS-CSP-2026-D9RV3C', '#library', '#labs', '#labs/hash', '#labs/scan', '#labs/sqli', '#labs/xss', '#labs/idor', '#labs/jwt', '#certificate/NOPE', '#check', '#studio', '#studio/practice/portal', '#studio/own/plan']) await check(h);
+                     '#verify/SOS-WEB-2026-T4WX9N', '#certificate/SOS-CSP-2026-D9RV3C', '#library', '#practice', '#permission', '#office', '#inbox/morning', '#logs', '#stories', '#stories/air-conditioning', '#route', '#kit', '#labs', '#labs/hash', '#labs/scan', '#labs/sqli', '#labs/xss', '#labs/idor', '#labs/jwt', '#certificate/NOPE', '#check', '#studio', '#studio/practice/portal', '#studio/own/plan']) await check(h);
     // sign up so the member pages can be checked too
     location.hash = '#auth/signup';
     await until(() => window.UI_READY && $$('.au-card input').length >= 3, 'sign-up form');

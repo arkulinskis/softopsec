@@ -10,9 +10,9 @@
    The master copy is APP_MAKER/design/design.js; apps copy it into tools/ui/. Add the app's pages to PUBLIC/MEMBER.
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */
 (async function () {
-  const PUBLIC = ['#landing', '#auth/signup', '#tracks', '#tracks/web', '#module/web-sqli', '#cases', '#cases/equifax',
+  const PUBLIC = ['#landing', '#practice', '#permission', '#office', '#inbox/morning', '#logs', '#stories', '#stories/air-conditioning', '#route', '#kit', '#auth/signup', '#tracks', '#tracks/web', '#module/web-sqli', '#cases', '#cases/equifax',
                   '#verify/SOS-WEB-2026-T4WX9N', '#certificate/SOS-CSP-2026-D9RV3C', '#library', '#labs', '#labs/hash', '#labs/scan', '#labs/sqli', '#labs/xss', '#labs/idor', '#labs/jwt', '#check', '#studio', '#studio/practice/portal', '#studio/own/plan'];
-  const MEMBER = ['#home', '#loop', '#tracks/fnd', '#module/fnd-net', '#study/fnd-os', '#challenge/ch-web-sqli', '#exam/fnd',
+  const MEMBER = ['#home', '#machines/shares', '#shift/a1', '#loop', '#tracks/fnd', '#module/fnd-net', '#study/fnd-os', '#challenge/ch-web-sqli', '#exam/fnd',
                   '#credentials', '#profile', '#plan'];
   const OVERUSED = ['inter', 'roboto', 'plus jakarta sans', 'geist', 'space grotesk', 'fraunces'];
   const phone = window.innerWidth < 600;

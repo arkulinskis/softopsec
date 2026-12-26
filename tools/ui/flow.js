@@ -39,16 +39,15 @@
 
   try {
     // ---- landing (visitors)
-    await page('#landing', () => $('.lp-hero h1') && $$('.px-pcard').length >= 7, 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $$('.lp-hero .am-st').length === 5, 'attack map hero');
-    await until(() => $('.lp-hero .am.done') && $$('.lp-hero .am-st.safe').length === 5, 'every step defended', 20000);
-    ok($('.lp-hero .am-st a[href="#module/web-sqli"]') && $$('.lp-hero .am-st a').every((a) => /^#module\//.test(a.getAttribute('href'))),
-       'landing: the attack path plays, then all five steps are defended, each step links to its module');
+    await page('#landing', () => $('.so-hero h1') && $$('.px-pcard').length >= 7, 'landing');
+    ok($('.so-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
+    ok($('#practice'), 'landing: the first practice machine');
+    await until(() => $$('#incidents .am-st').length === 5, 'attack map with the breaches');
+    ok($$('#incidents .am-st a').every((a) => /^#module\//.test(a.getAttribute('href'))), 'landing: the attack path has five steps, each links to its module');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 10 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 6, 'landing: 10 programs, 6 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: words vs work table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get the Threat Sense Check, Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#practice,#tracks,#check,#library,#cases', 'header: visitors get Practice, Programs, the Threat Sense Check, Library, Cases');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);
@@ -75,9 +74,9 @@
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
     ok($$('.hm-track').length === 10, 'dashboard lists the 10 programs');
-    ok($('.hm-next a[href="#module/fnd-toolkit"]'), 'dashboard suggests the first module');
+    ok($('.so-now-main a[href="#module/fnd-toolkit"]'), 'dashboard suggests the first module');
     ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
-    ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
+    ok(vis($('.so-now-side a[href="#plan"]')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill
     await page('#module/fnd-toolkit', () => $$('.px-para').length && $$('.px-src').length >= 2, 'module');
@@ -123,8 +122,8 @@
     ok($('.ch-result.pass') && /100%/.test($('.ch-result').textContent), 'challenge passed at 100%');
     ok(/Module complete/.test($('.ch-result').textContent), 'briefing + drills + challenge completes the module');
     ok($$('.px-rub input').every((b) => b.disabled), 'the rubric is locked once the score is recorded');
-    await page('#home', () => $('.hm-next a[href]'), 'home again');
-    ok($('.hm-next a[href="#module/fnd-net"]'), 'dashboard moves on to module 2');
+    await page('#home', () => $('.so-now-main a[href]'), 'home again');
+    ok($('.so-now-main a[href="#module/fnd-net"]'), 'dashboard moves on to module 2');
 
     // ---- review, programs, examination, casebook
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.px-card')), 'review');

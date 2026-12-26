@@ -91,7 +91,7 @@
     await click('.ex-paper .anvil-role-btn button', 'Submit answer and see the criteria');
     await until(() => $$('.ex-paper .px-rub input').length >= 4, 'criteria');
     $$('.ex-paper .px-rub input').forEach((b) => b.click());
-    await click('.ex-paper .anvil-role-btn button', 'Submit to the Board of Examiners');
+    await click('.ex-paper .anvil-role-btn button', 'Submit the examination');
     await until(() => $$('.ex-scores').some(vis), 'result', 40000);
     ok(/issued your credential/.test(document.body.innerText), 'passed: the Board of Examiners issues the credential');
     await until(() => $('.ex-cert [data-cert] .holder'), 'new certificate');

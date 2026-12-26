@@ -25,12 +25,20 @@ nothing real is scanned or attacked, and user input is never inserted as HTML. E
 ## What it does
 
 **For everyone (no account needed):**
-- **Landing page** (`#landing`): the hero is an attack path replay (Components/AttackMap, `PX.attackmap`): a fictional
-  breach at "Halden Logistics" lights up five steps from the internet to the customer database (forgotten admin page,
-  SQL injection, reused password, Kerberoasting, bulk export), then flips to Defend and shows the control that stops each
-  step. Each step links to its module. Then the three practice tools, "Knowing the words versus doing the work", how
-  learning works, the 10 programs, the 6 labs, 3 case files, a sample certificate with a credential lookup, the Honour
-  Roll and an FAQ.
+- **Landing page** (`#landing`): a 3D office (Components/OfficeScene, `theme/assets/so-office.js`) with three plans for an
+  invented 20-person firm, worked out by the same model as `#office`; the first practice machine; the practice list;
+  the 10 programs, the 6 labs, the attack path (Components/AttackMap) with 3 case files, a sample certificate and an FAQ.
+- **Practice** (`#practice`), all invented systems and all decided on the server (`Range.py` plus one `range_*.py` each;
+  shown by Components/RangeStage and `theme/assets/so-range.js`, text only, never HTML):
+  - *Permission first* (`#permission`): who may allow a test, four laws with sources, six cases. It opens the machines.
+  - *Practice machines* (`#machines/<id>`): 8 systems; inspect, report, repair, re-check, download the report.
+  - *Alert desk* (`#shift/<id>`): 2 short and 6 long shifts with a simulated clock and a debrief.
+  - *Small office hardening* (`#office`): 18 measures, 3,500 euros, 40 hours; the attack path is computed (`range_office.py`).
+  - *Phishing inbox* (`#inbox/morning`, `#inbox/afternoon`), *Log drills* (`#logs`), *Breach stories* (`#stories`, one per
+    month from public reports), *Interview route for administrators* (`#route`), *Staff training kit* (`#kit`).
+  - Each of the six labs ends with *Close it and prove it* (`range_prove.py`).
+
+  Guests' progress lives in the session and moves into the account at sign-in (table `practice_runs`).
 - **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each:
   1. *Security Foundations* (fnd): the whole field in one sitting; networking for hackers; Linux and Windows for
      security; cryptography in practice (lab: hash).
@@ -92,7 +100,7 @@ Feedback: Prepsto link `396vkvt` ("Submit feedback" in the footer).
 4. **App Secrets**: create `admin_emails` = your email (never written in the code). Run it, sign in with **Continue with
    Google** using that email (it becomes the admin), then **Publish**.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
-6. Lifetime access ($34, optional): everything stays free until you add the App Secret `stripe_secret_key`.
+6. Lifetime access ($39 once, optional; what it covers is in `server_code/lifetime_config.py`): everything stays free until you add the App Secret `stripe_secret_key`.
    Gate a paid feature with `lifetime.gate("Name")` (client) and `Lifetime.unlocked(user)` (server); review buyers
    in Admin → Lifetime sales. Steps: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
 
@@ -133,7 +141,8 @@ git push origin master                   # deploy
 
 ```
 client_code/    startup.py, router.py, state.py, px.py, redpen.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
-server_code/    content_*.py (10 programs, cases, Library), Curriculum, Learning, Exams, Credentials, Check, Studio, Loops, Plan, Labs,
+server_code/    Range.py + range_*.py, Machines.py (practice),
+                content_*.py (10 programs, cases, Library), Curriculum, Learning, Exams, Credentials, Check, Studio, Loops, Plan, Labs,
                 DemoData, Accounts, Admin, Feedback, SchemaCheck, legal_server
 theme/assets/   app.css, px-kit.js (diagrams, attack map, seal, certificate, radar), px-labs.js, sos-figs.js (generated),
                 app-kit.js, theme.css (spinner), icon.svg + PNG icons

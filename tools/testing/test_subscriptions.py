@@ -91,6 +91,8 @@ def main():
     S.CFG.YEARLY = 290   # the test needs a yearly price whatever the app sets
     check(S.seats_ok(boss, 5) and not S.seats_ok(boss, 6), "free seats only")
 
+    check(not S.subscription_checkout("year", 8)["ok"], "no monthly plan is offered in this app")
+    S.CFG.OFFERED = True   # the engine itself still has to work for anybody who already pays
     r = S.subscription_checkout("year", 8)
     check(r["ok"], "checkout: %r" % r)
     f = FAKE["checkout"]

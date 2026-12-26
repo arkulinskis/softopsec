@@ -1648,7 +1648,8 @@ anvil-dropzone { display: contents; }
 .so-row em { font-style: normal; font-weight: 600; font-size: .85rem; color: var(--c-brand-text); white-space: nowrap; }
 .so-row:hover b { color: var(--c-brand-text); }
 @media (max-width: 760px) { .so-row { grid-template-columns: minmax(0, 1fr) auto; } .so-row > span { grid-column: 1 / -1; grid-row: 2; } }
-.anvil-role-so-shifts > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; background: var(--c-line); border-block: 1px solid var(--c-line); }
+.anvil-role-so-shifts > div { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--c-line); border-block: 1px solid var(--c-line); }
+@media (max-width: 760px) { .anvil-role-so-shifts > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .anvil-role-so-shifts > div > * { background: var(--c-bg); min-width: 0; }
 .so-shift { display: grid; gap: 4px; align-content: start; height: 100%; padding: 16px 14px; text-decoration: none; color: inherit !important; }
 .so-shift:hover { background: var(--c-surface); }
@@ -1656,6 +1657,7 @@ anvil-dropzone { display: contents; }
 .so-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px clamp(28px, 6vw, 88px); }
 .so-pair summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--c-brand-text); margin-top: 8px; }
 .ui .so-story { font: 600 1.2rem/1.35 var(--font-display); margin: 0 0 6px; }
+.ui-btn + .so-more { margin-left: 12px; }
 .so-more { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; margin-right: 14px; }
 .anvil-role-so-drills > div { display: flex !important; flex-wrap: wrap; gap: 4px 20px; }
 .so-drill { display: inline-flex; align-items: center; min-height: 40px; }
@@ -1721,6 +1723,7 @@ anvil-dropzone { display: contents; }
 .so-score { display: flex; gap: 22px; align-items: center; margin: 8px 0 28px; }
 .so-score > b { font: 700 clamp(2.6rem, 6vw, 4rem)/1 var(--font-mono); color: var(--c-brand-text); }
 .so-score h3, .so-score p { margin: 0 0 6px; }
+.so .nd-rows + .ui-row { margin-top: 18px; }
 .so-report { white-space: pre-wrap; overflow: auto; max-height: 420px; background: var(--c-surface); border-radius: var(--radius); padding: 18px; font: .86rem/1.55 var(--font-mono); color: var(--c-ink); margin: 0 0 12px; }
 .so-doc { margin-bottom: 28px; }
 .ui .so-src { margin-top: 20px; overflow-wrap: anywhere; }
@@ -1733,8 +1736,8 @@ anvil-dropzone { display: contents; }
 .so-clock { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding-bottom: 16px; }
 .so-clock > b { font: 600 2.2rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .so-clock > div { flex: 1; min-width: 160px; display: grid; gap: 6px; font-size: .92rem; color: var(--c-muted); }
-.so-clock i { display: block; height: 6px; background: var(--c-surface-2); border-radius: 3px; overflow: hidden; }
-.so-clock i b { display: block; height: 100%; background: var(--c-brand); }
+.so-clock > div i { display: block; height: 6px; background: var(--c-surface-2); border-radius: 3px; overflow: hidden; }
+.so-clock > div i b { display: block; height: 100%; background: var(--c-brand); }
 .so-desk { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 0 28px; align-items: start; }
 .so-queue { list-style: none; margin: 0; padding: 0; max-height: 640px; overflow: auto; }
 .so-queue li + li { border-top: 1px solid var(--c-line); }
@@ -1848,3 +1851,5 @@ button.so-part { cursor: pointer; } button.so-part:hover { border-color: var(--c
 .so-docs { margin-top: 48px; } .so-sheet { background: var(--c-surface); border-radius: var(--radius); padding: clamp(18px, 3vw, 36px); margin-top: 20px; } .so-sheet p, .so-sheet li { max-width: 72ch; }
 .so-paper-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 20px; } .so-card { border: 1px dashed var(--c-muted); padding: 16px 18px; break-inside: avoid; } .so-card p { margin: 6px 0 0; overflow-wrap: anywhere; } .so-card small { color: var(--c-muted); }
 @media print { .ui-header, .ui-footer, .ui-tabbar, .so-noprint, .so-kit .so-head, .so-kit .so-two { display: none !important; } .so-sheet { break-after: page; padding: 0; background: none; } .so-paper-cards { break-after: page; } }
+.so .so-you { max-width: 74ch; }
+.so-now-side h3 a { display: inline-block; padding-block: 4px; }

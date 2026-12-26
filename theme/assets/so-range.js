@@ -39,7 +39,7 @@
   }
   function sources(list) { return h('p', { c: 'small muted so-src' }, 'Sources: ', list.map(function (s, i) { return [i ? ', ' : '', h('a', { href: s[1], target: '_blank', rel: 'noopener' }, s[0])]; })); }
   function meter(label, pct, tone) {
-    return h('div', { c: 'so-meter ' + (tone || '') }, h('span', null, label), h('i', { role: 'img', 'aria-label': label + ' ' + pct + ' percent' }, h('b', { style: 'width:' + Math.max(2, Math.min(100, pct)) + '%' })), h('em', null, pct + '%'));
+    return h('div', { c: 'so-meter ' + (tone || '') }, h('span', null, label), h('i', { role: 'img', 'aria-label': label + ' ' + pct + ' percent' }, h('b', { style: 'width:' + Math.min(100, pct) + '%' })), h('em', null, pct + '%'));
   }
   SO.save = save;
 
@@ -163,7 +163,7 @@
   function debrief(v, ui, go) {
     var d = v.debrief;
     return [h('div', { c: 'so-score', role: 'status' }, h('b', null, d.score), h('div', null, h('h3', null, d.caught === d.real ? 'You caught everything that was real' : 'You caught ' + d.caught + ' of ' + d.real + ' real alerts'),
-        h('p', null, d.calm_ok + ' of ' + d.calm + ' harmless ones closed, ' + d['false'] + ' false alarms, ' + d.open + ' left open' + (d.wait !== null ? ', ' + d.wait + ' minutes from arrival to escalation on average' : '') + '.'))),
+        h('p', null, d.calm_ok + ' of ' + d.calm + ' harmless ones closed, ' + d['false'] + (d['false'] === 1 ? ' false alarm, ' : ' false alarms, ') + d.open + ' left open' + (d.wait !== null ? ', ' + d.wait + (d.wait === 1 ? ' minute' : ' minutes') + ' from arrival to escalation on average' : '') + '.'))),
       d.chains.map(function (c) { return h('div', { c: 'so-chain' }, h('h3', null, c.title), h('p', null, c.story), h('p', { c: 'small' }, c.caught_at === 1 ? 'You stopped it at the first sign.' : c.caught_at ? 'You stopped it at sign ' + c.caught_at + ' of ' + c.of + '.' : 'It went through. Look for what the three lines have in common: a person, a computer or an address.')); }),
       h('h3', null, 'Every alert, with the answer'), h('div', { c: 'nd-rows so-deb' }, d.rows.map(function (r) {
         var x = RES[r.real && r.result === 'open' ? 'open' : r.result];

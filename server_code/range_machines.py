@@ -89,7 +89,7 @@ MACHINES: typing.Any = [
         "checks": [
             ("c1", "close", "open", "Can a receptionist's account change patient files it has no business with?", {"records": ["team", "read", "none"]}, "Access denied for accounts outside the clinic team.", "The file opens and saves. Everyone still has full control."),
             ("c2", "close", "guest", "Does the server accept a guest?", {"guest": ["off"]}, "Sign-in refused: account disabled.", "Signed in as Guest."),
-            ("c3", "close", "leaver", "Can t.brandt sign in?", {"oldadmin": ["disabled"]}, "Sign-in refused, and the files he owned have a new owner.", "Signed in with administrator rights."),
+            ("c3", "close", "leaver", "Can t.brandt sign in?", {"oldadmin": ["disabled"]}, "Sign-in refused, and that account's files have a new owner.", "Signed in with administrator rights."),
             ("c4", "close", "backups", "Can an ordinary account delete last night's backup?", {"backup": ["service", "off"]}, "Access denied.", "The file is deleted."),
             ("c5", "close", "blind", "Is today's sign-in in the log?", {"audit": ["on"]}, "Found: account, time, computer.", "Nothing recorded."),
             ("w1", "work", "", "Can a vet still write in a patient's record?", {"records": ["everyone", "team"]}, "Saved.", "The vets cannot save their notes. The clinic calls you within the hour."),
