@@ -1852,3 +1852,5 @@ button.so-part { cursor: pointer; } button.so-part:hover { border-color: var(--c
 .so-paper-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 20px; } .so-card { border: 1px dashed var(--c-muted); padding: 16px 18px; break-inside: avoid; } .so-card p { margin: 6px 0 0; overflow-wrap: anywhere; } .so-card small { color: var(--c-muted); }
 @media print { .ui-header, .ui-footer, .ui-tabbar, .so-noprint, .so-kit .so-head, .so-kit .so-two { display: none !important; } .so-sheet { break-after: page; padding: 0; background: none; } .so-paper-cards { break-after: page; } }
 .so-now-side h3 a { display: inline-block; padding-block: 4px; }
+.anvil-role-so-drills { margin-top: 8px; }
+.so-prac details > summary, details:has(> .anvil-role-so-drills) > summary, details:has(.anvil-role-so-drills) > summary { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; min-height: 32px; }
