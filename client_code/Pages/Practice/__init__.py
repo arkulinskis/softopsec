@@ -28,6 +28,7 @@ class Practice(PracticeTemplate):
         px.set_text(n["story_title"], "%s: %s" % (d["story"]["org"], d["story"]["title"]))
         px.set_text(n["story_line"], d["story"]["line"])
         n["story_link"].setAttribute("href", "#stories/" + d["story"]["id"])
+        px.set_text(n["kit_tag"], "" if d["kit_open"] else "Lifetime")
         best = [c["best"] for c in d["inbox"] if c["best"] is not None]
         for name, v in (("office_best", d["office"]), ("inbox_best", max(best) if best else None), ("route_best", d["route"])):
             px.set_text(n[name], "" if v is None else "Done" if name == "route_best" else "Best %d" % v)

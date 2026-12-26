@@ -182,7 +182,7 @@ def practice_hub():
     done = _done(me)
     out = {k: _cards(me, k, done) for k in ("machines", "shift", "logs", "inbox")}
     st = range_stories.month_ref()
-    return dict(out, summary=summary(me), today_log=dict(range_logs.meta(range_logs.today_ref()) or {}, best=done.get("logs/" + range_logs.today_ref())),
+    return dict(out, summary=summary(me), kit_open=not Lifetime.gate_on() or _paid_for(me), today_log=dict(range_logs.meta(range_logs.today_ref()) or {}, best=done.get("logs/" + range_logs.today_ref())),
                 story=range_stories.meta(st), signed_in=me is not None, permission="permission/lesson" in done, office=done.get("office/office"), route=done.get("route/admin"))
 
 
