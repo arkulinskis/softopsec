@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 
 class Profile(ProfileTemplate):
@@ -29,6 +29,11 @@ class Profile(ProfileTemplate):
         self.title_box.text = me.get("title") or ""
         self.honour_box.checked = bool(me.get("honour_roll"))
         self.admin_link.visible = bool(me.get("is_admin"))
+
+        self.lifetime_link.visible = lifetime.gate_on()  # nothing to sell until the Stripe key is set
+
+    def lifetime_click(self, event):
+        lifetime.offer()
 
     def _show_theme(self):
         t = state.theme()

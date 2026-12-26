@@ -1,0 +1,23 @@
+---
+custom_component: true
+properties:
+  - name: state
+    type: object
+    description: "range_office.result(): rooms, doors, way. Setting it moves the doors and the intruder."
+events:
+  - name: room_picked
+    description: "Someone clicked a room"
+    parameters:
+      - name: room
+        description: the room's id
+toolbox_item:
+  title: Office scene (3D)
+  group: SoftOpSec
+help_text: |
+  The 3D office of Marlowe & Finch (theme/assets/so-office.js on ND.stage). Without WebGL the room list stays.
+---
+<div class="so-host">
+  <div class="so-scene" anvil:dom-node="box">
+    <ul class="nd-still so-still" anvil:dom-node="still"></ul>
+  </div>
+</div>

@@ -11,9 +11,8 @@ def _greeting():
 
 
 class Home(HomeTemplate):
-    """#home (Operate): the member's dashboard from get_dashboard: rank, XP and streak; today's review with the week
-    strip; this week's plan (or an invitation to make one); examinations ready; continue where you left off; programs;
-    credentials; case of the day; Honour Roll."""
+    """#home (Operate): the member's page from get_dashboard: one next step, today's review and the next practice beside it; examinations
+    ready; this week's plan; their own office in 3D (my_office) with the practice totals; programs; credentials; case; Honour Roll."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -58,7 +57,6 @@ class Home(HomeTemplate):
         self.next_card.visible, self.all_done.visible = bool(nx), not nx
         if nx:
             st = nx["status"]
-            n["next_img"].innerHTML = px.fig(nx.get("fig"))
             px.set_text(n["next_title"], nx["title"])
             px.set_text(n["next_where"], "%s · %s · Module %d" % ("Continue" if st["pct"] else "Up next", nx["track"], nx["n"]))
             px.set_text(n["next_summary"], nx["summary"])
@@ -79,6 +77,7 @@ class Home(HomeTemplate):
         px.set_text(n["case_summary"], c["summary"])
         n["case_link"].setAttribute("href", "#cases/" + c["id"])
         self._practice(d.get("check"), d.get("loop"))
+        self._office(d["practice"])
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
@@ -96,6 +95,21 @@ class Home(HomeTemplate):
             n["loop_link"].setAttribute("href", "#loop/" + lp["id"])
             px.set_text(n["loop_sub"], "%s · %s · average %d%%" % (lp["title"], px.date(lp["finished"], "short"), lp["score"]))
             px.set_text(n["loop_val"], lp["verdict"])
+
+    def _office(self, p):
+        n = px.nodes(self)
+        n["pr_link"].setAttribute("href", p["next"]["href"])
+        px.set_text(n["pr_link"], p["next"]["title"])
+        px.set_text(n["pr_text"], p["next"]["text"])
+        for k in ("machines", "shift", "logs", "stories"):
+            px.set_text(n["c_" + k], "%d of %d" % (p["count"][k], p["of"][k]))
+        o = state.call("my_office")
+        if not o:
+            return
+        self.office.state = o
+        px.set_text(n["of_title"], "Your plan leaves %s open" % state.plural(o["open"], "room") if o["mine"] else "This office is wide open")
+        px.set_text(n["of_text"], ("The easiest way in is now: %s." if o["mine"] else "An invented firm of 20 people. The easiest way in: %s. You have 3,500 euros and 40 hours.") % ", ".join(o["way_text"][1:]).lower())
+        px.set_text(n["of_go"], "Change my plan" if o["mine"] else "Close some doors")
 
     def _plan(self, p):
         self.plan_card.visible, self.noplan_card.visible = bool(p), not p

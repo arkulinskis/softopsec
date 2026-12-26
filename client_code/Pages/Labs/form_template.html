@@ -14,6 +14,11 @@
             <anvil-component type="Label" name="best_label" prop:role='["badge", "badge-good", "ic-check"]'></anvil-component>
           </div>
           <anvil-component type="SoftOpSec.Components.LabStage" name="stage"></anvil-component>
+          <section class="so-sec so-prove" anvil:name="prove_box">
+            <h2>Close it and prove it</h2>
+            <p class="muted">Finding it is half of the job. Order the repairs, repeat the test, and write the retest note.</p>
+            <anvil-component type="SoftOpSec.Components.RangeStage" name="prove_stage"></anvil-component>
+          </section>
           <div class="ui-row lb-after">
             <a class="ui-btn" anvil:dom-node="module_link"><i class="ic ic-book"></i><span anvil:dom-node="module_text"></span></a>
             <a class="ui-btn ghost" href="#labs"><i class="ic ic-columns"></i>All labs</a>

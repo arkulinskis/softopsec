@@ -1,0 +1,16 @@
+<anvil-form layout="SoftOpSec.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="so-page">
+      <header class="ui-wrap so-head">
+        <a class="so-back" href="#practice"><i class="ic ic-back"></i><span>Practice</span></a>
+        <h1>Breach stories</h1>
+        <p class="lead">Twelve public incidents, one for each month of the year. Read what happened, choose where you would have stopped it, then see what each stop would have changed.</p>
+      </header>
+      <div class="ui-wrap so-body">
+        <a class="so-feature" anvil:dom-node="now_link"><small>This month</small><b anvil:dom-node="now_title"></b><span anvil:dom-node="now_line"></span><em><i class="ic ic-arrow"></i> Read and decide</em></a>
+        <anvil-component type="RepeatingPanel" name="stories_panel" prop:item_template="SoftOpSec.Items.StoryRow" prop:role='["nd-rows", "so-list"]'></anvil-component>
+        <p class="small muted">Want the full files? The <a href="#cases">24 case files</a> go deeper into cost, root cause and prevention.</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

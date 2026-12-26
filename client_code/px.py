@@ -9,6 +9,7 @@ certificate, progress ring, confetti, the landing attack map), dates in the brow
     px.verify_url(code)       the public verification address of a credential
     px.js(value)              a Python dict/list as a real JS object (for the engines)
     px.set_text(node, text)   textContent on an anvil:dom-node
+    px.nodes(form)            dom_nodes for names worked out in code
     px.title(text)            the browser tab title: "<text> · SoftOpSec"
 """
 import json
@@ -61,6 +62,11 @@ def js(value):
 
 def set_text(node, text):
     node.textContent = "" if text is None else str(text)
+
+
+def nodes(form):
+    """The form's dom nodes, for names worked out in code ("s%d" % i)."""
+    return form.dom_nodes
 
 
 def title(text):

@@ -1,0 +1,40 @@
+<anvil-form layout="SoftOpSec.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="so-page">
+      <header class="ui-wrap so-head">
+        <h1>Practice</h1>
+        <p class="lead">Invented systems, real decisions. Inspect, report, repair and prove it. Nothing here touches a real machine.</p>
+        <p class="so-next"><a class="ui-btn primary lg" anvil:dom-node="next_link"><i class="ic ic-arrow"></i><span anvil:dom-node="next_title"></span></a><span class="muted" anvil:dom-node="next_text"></span></p>
+      </header>
+      <div class="ui-wrap so-body">
+        <section class="so-sec">
+          <div class="so-sec-h"><h2>Practice machines</h2><p class="muted" anvil:dom-node="machines_note"></p></div>
+          <anvil-component type="RepeatingPanel" name="machines_panel" prop:item_template="SoftOpSec.Items.MachineRow" prop:role='["nd-rows", "so-list"]'></anvil-component>
+        </section>
+        <section class="so-sec">
+          <div class="so-sec-h"><h2>Alert desk</h2><p class="muted">A clock, a queue and one question per alert: harmless, or not?</p></div>
+          <anvil-component type="RepeatingPanel" name="shift_panel" prop:item_template="SoftOpSec.Items.ShiftRow" prop:role='["so-shifts"]'></anvil-component>
+        </section>
+        <section class="so-sec so-pair">
+          <div><h2>Log drill of the day</h2><p class="muted">Two minutes, one log, one question.</p>
+            <a class="ui-btn primary" anvil:dom-node="log_link"><i class="ic ic-search"></i><span anvil:dom-node="log_title"></span></a>
+            <details><summary>All 14 drills</summary><anvil-component type="RepeatingPanel" name="logs_panel" prop:item_template="SoftOpSec.Items.DrillLink" prop:role='["so-drills"]'></anvil-component></details></div>
+          <div><h2>Story of the month</h2><p class="so-story" anvil:dom-node="story_title"></p><p class="muted" anvil:dom-node="story_line"></p>
+            <a class="ui-btn" anvil:dom-node="story_link"><i class="ic ic-book"></i>Read and decide</a> <a href="#stories" class="so-more">All twelve</a></div>
+        </section>
+        <section class="so-sec">
+          <div class="so-sec-h"><h2>More to try</h2></div>
+          <div class="nd-rows so-list">
+            <a class="so-row" href="#office"><b>Small office hardening</b><span>20 people, 3,500 euros, 40 hours. Close the doors that matter and watch how far an intruder still gets.</span><em anvil:dom-node="office_best"></em></a>
+            <a class="so-row" href="#inbox/morning"><b>Phishing inbox</b><span>Twenty short messages, half of them perfectly fine. Mark what gave the bad ones away.</span><em anvil:dom-node="inbox_best"></em></a>
+            <a class="so-row" href="#labs"><b>Six labs with the fix</b><span>Password cracking times, a recon terminal, injection, scripts, access control and tokens. Close each hole and prove it.</span><em></em></a>
+            <a class="so-row" href="#route"><b>Interview route for administrators</b><span>Turn what you do in IT today into security stories, with a proof for each.</span><em anvil:dom-node="route_best"></em></a>
+            <a class="so-row" href="#studio"><b>Report Clinic</b><span>Write a finding or a runbook and get sourced notes in the margin.</span><em></em></a>
+            <a class="so-row" href="#loop"><b>Engagement Day</b><span>One engagement in four timed rounds, from scoping to the readout.</span><em></em></a>
+            <a class="so-row" href="#kit"><b>Staff training kit</b><span>One practical hour you can run at your own firm, without blaming anyone.</span><em></em></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -30,6 +30,22 @@
     await until(() => window.UI_READY && $$('.md-steps .anvil-role-btn button').length, 'module');
     $('.md-steps .anvil-role-btn button').click();
     await sleep(2500);
+    // practice: the permission lesson, one finding on a machine, a plan for the office, one alert looked at
+    const go = async (h, sel) => { window.UI_READY = false; location.hash = h; await until(() => window.UI_READY && $(sel), h); };
+    const idle = () => until(() => !$('.so[aria-busy]'), 'the server');
+    const press = async (sel) => { (await until(() => $(sel), sel)).click(); await sleep(60); await idle(); };
+    await go('#permission', '[data-f=n0]');
+    for (const b of ['n0', 'y1', 'n2', 'y3', 'n4', 'n5']) await press('[data-f=' + b + ']');
+    await until(() => $('.so-score a'), 'lesson passed');
+    await go('#machines/shares', '[data-f=open]');
+    await press('[data-f=open]'); await press('[data-f=row-s1]');
+    $('[data-f=sev-s1High]').click(); type($('#so-note-s1'), 'Every stolen password opens the records of every owner.');
+    await press('[data-f=rep-s1]');
+    await until(() => $('.so-mine li'), 'finding saved');
+    await go('#office', '[data-f=m-mfa_mail]');
+    for (const m of ['mfa_mail', 'mfa_gate', 'guest', 'copy']) await press('[data-f=m-' + m + ']');
+    await go('#shift/a1', '[data-f=look-who]');
+    await press('[data-f=look-who]');
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $('.hm-top h1'), 'home again');
     window.SEED = { home: '#home' };

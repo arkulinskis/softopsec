@@ -5,10 +5,10 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
-LEGAL_LINE = ("© %d SoftOpSec. A free, independent training program: its certificates are issued on its own authority and "
+LEGAL_LINE = ("© %d SoftOpSec. An independent training program: its certificates are issued on its own authority and "
               "are not accredited qualifications or vendor certifications such as OSCP, CISSP or Security+. Case files are drawn from public reporting; "
               "product names belong to their owners.")
 
@@ -38,8 +38,9 @@ class Shell(ShellTemplate):
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#home" if me else "#landing")
         header = (router.NAV + router.NAV_MORE) if me else router.GUEST_NAV
-        self.nav_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in header]
-        self.tab_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == page}
+        lit = router.UNDER.get(page, page)
+        self.nav_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == lit} for p, label, icon in header]
+        self.tab_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == lit}
                                 for p, label, icon in router.NAV] if me else []
         self.tab_profile.classes["on"] = page == "profile"
         self.ft_mine.visible = bool(me)
@@ -51,6 +52,7 @@ class Shell(ShellTemplate):
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = lifetime.gate_on()
         self._show_theme()
 
     # ---- account menu
@@ -87,6 +89,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

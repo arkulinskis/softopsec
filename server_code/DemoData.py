@@ -24,7 +24,7 @@ DEMO_USERS = [
 FELLOW_CODE = "SOS-CSP-2026-D9RV3C"   # Tomás holds Foundations + 5 specialist certificates
 
 # Tables that hold demo rows (each has an is_demo column). Children before parents.
-DEMO_TABLES = ["checks", "loops", "studio_docs", "bookmarks", "lab_runs", "credentials", "exams", "attempts", "module_progress", "card_state"]
+DEMO_TABLES = ["checks", "loops", "studio_docs", "bookmarks", "practice_runs", "lab_runs", "credentials", "exams", "attempts", "module_progress", "card_state"]
 
 
 def state():

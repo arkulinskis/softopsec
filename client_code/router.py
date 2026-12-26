@@ -35,17 +35,29 @@ PAGES = {
     "loop": ("user", "Engagement Day"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
+    "practice": (None, "Practice"),
+    "machines": (None, "Practice machine"),
+    "permission": (None, "Permission first"),
+    "shift": (None, "Alert desk"),
+    "office": (None, "Small office hardening"),
+    "inbox": (None, "Phishing inbox"),
+    "logs": (None, "Log drill"),
+    "stories": (None, "Breach stories"),
+    "route": (None, "Interview route for administrators"),
+    "kit": (None, "Staff training kit"),
 }
-NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
-       ("plan", "Plan", "calendar")]
-NAV_MORE = [("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Threat Sense Check", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
+NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("practice", "Practice", "flask"), ("study", "Review", "cards")]
+NAV_MORE = [("plan", "Plan", "calendar"), ("library", "Library", "book")]
+GUEST_NAV = [("practice", "Practice", "flask"), ("tracks", "Programs", "columns"), ("check", "Threat Sense Check", "target"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
+# pages that belong to a menu entry without being it (the entry stays lit)
+UNDER = {k: "practice" for k in ("machines", "permission", "shift", "office", "inbox", "logs", "stories", "route", "kit", "labs", "studio", "loop")}
+UNDER.update(module="tracks", challenge="tracks", exam="tracks")
 APP_NAME = "SoftOpSec"
 _r: dict = {"after": "", "listening": False}
 
 
-def _form(name):
+def _form(name, args=()):
     """The page's Form class (imported when first needed, so start-up stays quick)."""
     if name == "landing":
         from .Pages.Landing import Landing
@@ -104,6 +116,21 @@ def _form(name):
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop
+    if name == "practice":
+        from .Pages.Practice import Practice
+        return Practice
+    if name == "office":
+        from .Pages.Office import Office
+        return Office
+    if name == "stories" and not args:
+        from .Pages.Stories import Stories
+        return Stories
+    if name == "kit":
+        from .Pages.Kit import Kit
+        return Kit
+    if name in ("machines", "permission", "shift", "inbox", "logs", "stories", "route"):
+        from .Pages.Range import Range
+        return lambda args: Range(args=args, kind=name)
     from .Pages.Admin import Admin
     return Admin
 
@@ -139,7 +166,7 @@ def show():
         name, args = "home", []
     window.document.title = PAGES[name][1] + " · " + APP_NAME
     window.UI_READY = False
-    page = _form(name)(args=args)
+    page = _form(name, args)(args=args)
     anvil.open_form(page)
     shell = getattr(page, "layout", None)
     if shell is not None and hasattr(shell, "refresh"):
@@ -166,6 +193,7 @@ def after_sign_in():
     """Where to go once someone signs in: the page they were heading for, or home."""
     target = _r["after"]
     _r["after"] = ""
+    state.call_quiet("claim_practice")  # exercises finished as a visitor join the account
     if target and target != window.location.hash:
         window.location.hash = target
     else:

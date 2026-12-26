@@ -23,7 +23,7 @@ class Labs(LabsTemplate):
     def _all(self):
         self.lab_box.visible, self.missing_box.visible = False, False
         self.hero.set(fig="scan", title="Labs: try it safely yourself",
-                      lead="Six simulated targets you can attack and then fix, right in your browser: a password-cracking estimate, a recon terminal, SQL injection, stored XSS, broken access control and JWT forgery. Nothing real is touched.",
+                      lead="Six simulated targets, right in your browser. Find the weakness, repair it, then prove that it is closed: a password-cracking estimate, a recon terminal, SQL injection, stored XSS, broken access control and JWT forgery. Nothing real is touched.",
                       crumbs=[["#tracks", "Programs"], [None, "Labs"]])
         d = anvil.server.call("get_labs")
         self.labs_panel.items = d["labs"]
@@ -49,6 +49,10 @@ class Labs(LabsTemplate):
         n["module_link"].setAttribute("href", "#module/" + x["module"])
         px.set_text(n["module_text"], "Read: " + x["module_title"])
         self.stage.lab = x["id"]
+        p = state.call("range_open", "prove", x["id"])
+        self.prove_box.visible = bool(p)
+        if p:
+            self.prove_stage.view = p["view"]
 
     @handle("stage", "lab_done")
     def stage_lab_done(self, score, detail, **event_args):

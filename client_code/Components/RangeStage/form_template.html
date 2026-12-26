@@ -1,0 +1,23 @@
+---
+custom_component: true
+properties:
+  - name: view
+    type: object
+    description: "What range_open sent: {kind, ref, ...}. Setting it draws the exercise."
+events:
+  - name: changed
+    description: "The server sent a new view after a step"
+    parameters:
+      - name: view
+        description: the new view
+      - name: finished
+        description: True the moment the exercise is finished
+toolbox_item:
+  title: Practice stage
+  group: SoftOpSec
+help_text: |
+  Draws one practice exercise with theme/assets/so-range.js (SO.mount) and passes every step to the server (range_act).
+---
+<div class="so-host">
+  <div anvil:dom-node="box"></div>
+</div>

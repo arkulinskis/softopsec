@@ -12,6 +12,7 @@
     owner_of(user)        optional: who pays for this person (e.g. the workspace or studio owner); default themselves
 Written by tools/payments_rollout.py from APP_MAKER/money/lifetime/plan.json; edit freely afterwards.
 """
+OFFERED = False   # SoftOpSec sells one payment only (lifetime_config.py); subscription_checkout refuses
 APP_NAME = "SoftOpSec"
 PLAN_NAME = "Pro"
 PRICE = 29

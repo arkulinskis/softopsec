@@ -231,6 +231,8 @@ def subscription_status():
 @anvil.server.callable(require_user=True)
 def subscription_checkout(interval="month", seats=None):
     me = _require_user()
+    if not cfg("OFFERED", True):
+        return _fail("There is no monthly plan here.")
     if not gate_on():
         return _fail("Everything is free right now, so there is nothing to buy.")
     p = plan_of(me)

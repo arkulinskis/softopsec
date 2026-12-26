@@ -447,6 +447,154 @@ ok(call("delete_studio_doc", did))
 bad(call("get_studio_doc", did))
 assert len(call("list_studio_docs")["items"]) == 1
 
+# ---------------------------------------------------------------------------------- practice (Range.py and its engines)
+RG = M["Range"]
+for e in list(RG.ENGINES.values()) + [M["range_kit"]]:
+    assert not e.problems(), e.problems()
+
+
+def step(kind, ref, action, data=None):
+    return ok(call("range_act", kind, ref, action, data, today), (kind, ref, action))
+
+
+as_user(None)
+hub = call("practice_hub")
+assert len(hub["machines"]) == 8 and hub["summary"]["next"]["href"] == "#permission" and not any(c["locked"] for c in hub["machines"])
+assert ok(call("range_open", "machines", "shares"))["lock"] == "permission", "the lesson comes first"
+bad(call("range_act", "machines", "shares", "open"))
+bad(call("range_open", "machines", "nope"))
+bad(call("range_open", "nope", "x"))
+v = ok(call("range_open", "permission", "lesson"))["view"]
+assert "why" not in json.dumps(v["cases"]) and "right" not in v["cases"][0]
+for i, c in enumerate(M["range_permission"].CASES):
+    r = step("permission", "lesson", "answer", {"i": i, "yes": c[1]})
+assert r["finished"] and r["view"]["done"] and r["xp"] == 0, "visitors finish it too, without XP"
+bad(call("range_act", "permission", "lesson", "answer", {"i": 0, "yes": True}))
+v = ok(call("range_open", "machines", "shares"))["view"]
+assert "panels" not in v
+v = step("machines", "shares", "open")["view"]
+flat = json.dumps(v)
+assert "findings" not in v and M["range_machines"].MACHINE_BY_ID["shares"]["findings"][0]["why"] not in flat and "settings" not in v, "no verdicts before the hand-in"
+bad(call("range_act", "machines", "shares", "flag", {"row": "zz", "sev": "High", "note": "x" * 30}))
+bad(call("range_act", "machines", "shares", "flag", {"row": "s1", "sev": "High", "note": "short"}))
+bad(call("range_act", "machines", "shares", "hand_in"))
+for m in M["range_machines"].MACHINES:   # every machine from start to finish, once perfectly
+    step("machines", m["id"], "open") if m["id"] != "shares" else None
+    for f in m["findings"]:
+        step("machines", m["id"], "flag", {"row": f["rows"][0], "sev": f["sev"], "note": "Someone could read or change everything here."})
+    if m["id"] == "shares":
+        step("machines", "shares", "flag", {"row": "n1", "sev": "Low", "note": "The archive next door looks open as well."})
+    v = step("machines", m["id"], "hand_in")["view"]
+    assert all(f["found"] for f in v["found"]) and len(v["wrong"]) == (1 if m["id"] == "shares" else 0)
+    r = step("machines", m["id"], "recheck", {"conf": {}})
+    assert not r["finished"] and any(not c["ok"] for c in r["view"]["checks"])
+    keys = {s[0]: [o[0] for o in s[2]] for s in m["settings"]}
+    good = {k: next(o for o in opts if all(o in c[4][k] for c in m["checks"] if k in c[4])) for k, opts in keys.items()}
+    r = step("machines", m["id"], "recheck", {"conf": dict(good, evil="x")})
+    assert r["finished"] and all(c["ok"] for c in r["view"]["checks"]) and "PASS" in r["view"]["report"] and 60 <= r["view"]["score"] <= 100, m["id"]
+assert call("practice_hub")["summary"]["count"]["machines"] == 8
+# joining the account
+cleo = person("cleo@example.com", "Cleo")
+guest = dict(anvil.server.session.get("practice"))
+as_user(cleo)
+anvil.server.session["practice"] = guest
+assert ok(call("claim_practice"))["claimed"] == 9 and call("get_dashboard", today)["practice"]["count"]["machines"] == 8
+assert ok(call("claim_practice"))["claimed"] == 0
+as_user(ana)
+assert call("get_dashboard", today)["practice"]["total"] == 0, "practice is per person"
+# alert desk: escalate everything real, close everything harmless
+for ref in ("a1", "long-2"):
+    al = {a["id"]: a for a in M["range_shift"].alerts_of(ref)}
+    v = ok(call("range_open", "shift", ref))["view"]
+    assert v["alerts"] and all("real" not in a and "why" not in a for a in v["alerts"])
+    bad(call("range_act", "shift", ref, "close", {"id": "n%d" % len(al), "why": "noise"}), "not on the desk yet")
+    step("shift", ref, "look", {"id": v["alerts"][0]["id"], "what": "who"})
+    r = None
+    for _ in range(200):
+        v = ok(call("range_open", "shift", ref))["view"]
+        if v["done"]:
+            break
+        todo = [a for a in v["alerts"] if not a["done"]]
+        if not todo:
+            r = step("shift", ref, "wait")
+            continue
+        a = al[todo[0]["id"]]
+        r = step("shift", ref, "escalate", {"id": a["id"], "note": "This doesn't fit the person or the calendar."}) if a["real"] else step("shift", ref, "close", {"id": a["id"], "why": a["reason"]})
+    d = ok(call("range_open", "shift", ref))["view"]["debrief"]
+    assert d["score"] >= 60 and d["false"] == 0 and len(d["rows"]) == len(al) and d["chains"], (ref, d["score"])
+assert r["finished"] and r["xp"] == RG.XP["shift"]
+r = step("shift", "a1", "restart")
+assert not r["view"]["done"] and call("practice_hub")["shift"][0]["best"] is not None, "a new try keeps the old result"
+# office
+O = M["range_office"]
+v = ok(call("range_open", "office", "office"))["view"]
+assert v["left"] == 100 and v["open"] == 8 and v["way"][-1] == "backup"
+assert step("office", "office", "hint")["view"]["hint"]["id"] == "mfa_mail"
+bad(call("range_act", "office", "office", "finish"))
+step("office", "office", "set", {"plan": [m[0] for m in O.MEASURES] + ["junk", 7]})
+bad(call("range_act", "office", "office", "finish"), "over budget")
+best = ["mfa_mail", "mfa_gate", "updates", "copy", "guest", "callback", "filter", "vault", "hour"]
+step("office", "office", "set", {"plan": best})
+r = step("office", "office", "finish")
+assert r["view"]["left"] == O.BEST and r["view"]["report"] and call("my_office")["mine"], "BEST matches the best plan"
+assert T.practice_runs.search(user=ana, kind="office")[0]["score"] == 100
+ex = call("office_example")["plans"]
+assert [p["open"] for p in ex] == sorted([p["open"] for p in ex], reverse=True)
+# inbox, logs, stories, route
+for ref in ("morning", "afternoon"):
+    v = ok(call("range_open", "inbox", ref))["view"]
+    assert len(v["messages"]) == 10 and not any("clues" in m or "bad" in m for m in v["messages"])
+    bad(call("range_act", "inbox", ref, "decide", {"id": v["messages"][0]["id"], "bad": True, "marks": []}))
+    for m in v["messages"]:
+        t = M["range_inbox"].BY_ID[m["id"]]
+        r = step("inbox", ref, "decide", {"id": m["id"], "bad": t[8], "marks": list(t[9]) + ["nope"]})
+    assert r["finished"] and r["view"]["right"] == 10 and r["view"]["clues"] == r["view"]["clues_of"]
+for d in M["range_logs"].DRILLS:
+    v = ok(call("range_open", "logs", d[0]))["view"]
+    assert "why" not in v and "right" not in v and sorted(o["i"] for o in v["options"]) == list(range(len(d[5])))
+    r = step("logs", d[0], "pick", {"i": d[6]})
+    assert r["finished"] and r["view"]["why"]
+bad(call("range_act", "logs", "spray", "pick", {"i": 0}))
+PV = M["range_prove"]
+for lab in PV.LABS:
+    assert M["Labs"].LAB_BY_ID[lab]
+    v = ok(call("range_open", "prove", lab))["view"]
+    assert not any(f["text"] for f in v["fixes"]) and not v["done"]
+    bad(call("range_act", "prove", lab, "recheck", {"fixes": ["junk"]}))
+    r = step("prove", lab, "recheck", {"fixes": [v["fixes"][-1]["id"]]})
+    assert not r["finished"], "one half repair never closes it"
+    r = step("prove", lab, "recheck", {"fixes": PV.solution(lab)})
+    assert r["finished"] and "Retest note" in r["view"]["note"]
+st = call("list_stories")
+assert len(st["stories"]) == 12 and st["now"] in [x["id"] for x in st["stories"]]
+v = ok(call("range_open", "stories", st["now"]))["view"]
+assert "effects" not in v and v["sources"]
+assert step("stories", st["now"], "pick", {"i": 1})["view"]["effects"]
+v = step("route", "admin", "have", {"ids": ["patch", "backup", "tickets", "junk"]})["view"]
+assert len(v["cards"]) == 3 and all(c["outline"] is None for c in v["cards"]) and v["match"][0]["have"] >= 1
+bad(call("range_act", "route", "admin", "note", {"id": "patch", "note": "short"}))
+for t in ("patch", "backup", "tickets"):
+    r = step("route", "admin", "note", {"id": t, "note": "We had 40 servers and one evening, so I started outside."})
+assert r["finished"] and r["view"]["sheet"].count("My example") == 3
+kit = ok(call("kit_build", "Halden Print", "Tom, extension 40", "2027-01-14"))
+assert "Halden Print" in kit["docs"][0]["text"] and "14 January 2027" in kit["docs"][0]["text"] and len(kit["cards"]) == 8
+ok(call("kit_build", "", "", "not a date"))
+assert call("kit_outline")["open"] is True, "everything is open until the sale starts"
+# with the sale on, new accounts meet the lock; accounts from before keep everything
+LT = M["Lifetime"]
+keep = (LT.gate_on, LT.unlocked)
+LT.gate_on = lambda s=None: True
+LT.unlocked = lambda user=None, s=None, was_free=False: was_free and user["email"] == "a.lima@example.com"
+dan = person("dan@example.com", "Dan")
+as_user(dan)
+assert ok(call("range_open", "machines", "remote"))["lock"] == "lifetime" and ok(call("range_open", "shift", "long-1"))["lock"] == "lifetime"
+bad(call("range_act", "shift", "long-1", "wait"))
+bad(call("kit_build", "x", "y", ""))
+assert ok(call("range_open", "machines", "shares"))["lock"] == "permission" and [c["locked"] for c in call("practice_hub")["machines"]].count(True) == 5
+as_user(ana)
+assert ok(call("range_open", "shift", "long-1"))["lock"] == "" and call("kit_outline")["open"]
+LT.gate_on, LT.unlocked = keep
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -457,7 +605,7 @@ if "legal_server" in M:
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+PUBLIC = {"range_open", "range_act", "practice_hub", "list_stories", "office_example", "my_office", "kit_outline", "kit_build", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}

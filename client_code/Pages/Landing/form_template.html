@@ -1,58 +1,62 @@
 <anvil-form layout="SoftOpSec.Layouts.Shell">
   <anvil-block slot="content">
     <div class="lp">
-      <section class="lp-hero">
-        <div class="ui-wrap lp-hero-in">
-          <div class="lp-pitch">
+      <section class="so-hero">
+        <div class="so-hero-scene"><anvil-component type="SoftOpSec.Components.OfficeScene" name="office"></anvil-component></div>
+        <div class="ui-wrap so-hero-in">
+          <div class="so-hero-txt">
             <h1>Learn how attacks really work. Then stop them.</h1>
-            <p class="lead">A free, deeply researched course in offensive and defensive security: recon and vulnerability scanning, SQL injection and XSS, broken access control, Active Directory, cloud and supply chain, social engineering, exploit basics, detection and incident response. Hands-on labs, real breach case files, and certificates anyone can verify.</p>
+            <p class="lead">A free course with certificates, and practice on invented systems: find the hole, close it, and prove that it is closed.</p>
             <div class="lp-cta" anvil:name="guest_cta">
               <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#labs/sqli"><i class="ic ic-target"></i>Try the SQL injection lab</a>
+              <a class="ui-btn lg" href="#permission"><i class="ic ic-target"></i>Try a practice machine</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Threat Sense Check</a>
+              <a class="ui-btn lg" href="#practice"><i class="ic ic-target"></i>Practice</a>
             </div>
           </div>
-          <div class="lp-diagram">
-            <anvil-component type="SoftOpSec.Components.AttackMap" name="attackmap"></anvil-component>
-          </div>
         </div>
-        <div class="ui-wrap">
-          <dl class="lp-facts">
-            <div><dt>Programs</dt><dd anvil:dom-node="n_tracks">10</dd></div>
-            <div><dt>Modules</dt><dd anvil:dom-node="n_modules">40</dd></div>
-            <div><dt>Drills</dt><dd anvil:dom-node="n_items">360</dd></div>
-            <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
-            <div><dt>Price</dt><dd>$0</dd></div>
-          </dl>
+        <div class="ui-wrap so-hero-ctl">
+          <div class="so-presets" role="group" aria-label="Example office">
+            <button type="button" anvil:dom-node="p0" anvil:on-dom:click="self.preset_click" data-i="0">Today</button>
+            <button type="button" anvil:dom-node="p1" anvil:on-dom:click="self.preset_click" data-i="1">After 12 hours of work</button>
+            <button type="button" anvil:dom-node="p2" anvil:on-dom:click="self.preset_click" data-i="2">After a good month</button>
+          </div>
+          <p class="so-hero-say" aria-live="polite"><b anvil:dom-node="ex_head"></b> <span anvil:dom-node="ex_text"></span> <a href="#office">Plan it yourself</a></p>
+          <p class="small muted">Example: an invented 20-person firm and a simplified model.</p>
         </div>
       </section>
 
-      <section class="lp-section lp-practice" id="practice">
+      <section class="lp-section" id="practice">
+        <div class="ui-wrap nd-split so-lp-split">
+          <div>
+            <h2 class="lp-h">Your first machine: a vet&rsquo;s file server</h2>
+            <p class="lp-sub">You get a signed permission, the settings and the logs. Some lines are a problem, some only look like one. You write the finding, repair it and run the re-check, which also asks whether the vets can still work.</p>
+            <a class="ui-btn primary" href="#machines/shares">Open the machine <i class="ic ic-arrow"></i></a>
+          </div>
+          <div class="so-screen so-demo" aria-label="Example lines from the practice machine">
+            <code>Patients &nbsp; Everyone: Full control</code>
+            <code>Scans &nbsp; svc-scanner: Change (one folder)</code>
+            <code>t.brandt &nbsp; Enabled, Administrators</code>
+            <code>o.fenwick &nbsp; Enabled, Users</code>
+            <p class="small">Two of these four lines are findings. Which?</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section alt" id="more">
         <div class="ui-wrap">
-          <h2 class="lp-h">Practise like a tester, not a reader</h2>
-          <p class="lp-sub">Three ways to test yourself the way a client, an interviewer and a real engagement will.</p>
-          <div class="lp-pr-grid">
-            <a class="lp-pr" href="#check">
-              <i class="ic ic-target"></i>
-              <b>Threat Sense Check</b>
-              <span>20 &ldquo;solid move or red flag?&rdquo; calls in about four minutes, no account needed. A score, a radar of your ten programs and the modules that close your gaps.</span>
-              <span class="go">Take the check <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#studio">
-              <i class="ic ic-pen"></i>
-              <b>Report Clinic</b>
-              <span>Write up a finding or an incident runbook and get sourced margin notes in a second: a vague title, a severity with no evidence, a fix that says &ldquo;sanitize input&rdquo;, a containment step with no owner.</span>
-              <span class="go">Open the clinic <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#loop">
-              <i class="ic ic-briefcase"></i>
-              <b>Engagement Day</b>
-              <span>Run one authorized engagement in four timed rounds: scoping and recon, finding the way in, escalation, and the readout to the client&rsquo;s security lead.</span>
-              <span class="go">Plan your engagement <i class="ic ic-arrow"></i></span>
-            </a>
+          <h2 class="lp-h">Practise the job, not the quiz</h2>
+          <div class="nd-rows so-list">
+            <a class="so-row" href="#shift/a1"><b>Alert desk shift</b><span>30 simulated minutes, ten alerts. Close the harmless ones, escalate what is real, then read the debrief.</span><em>15 min</em></a>
+            <a class="so-row" href="#logs"><b>Log drill of the day</b><span>One log, one question, two minutes.</span><em>2 min</em></a>
+            <a class="so-row" href="#inbox/morning"><b>Phishing inbox</b><span>Half of the messages are perfectly fine. Letting them through counts too.</span><em>6 min</em></a>
+            <a class="so-row" href="#stories"><b>Breach story of the month</b><span>A public incident, step by step. Choose where you would have stopped it.</span><em>5 min</em></a>
+            <a class="so-row" href="#route"><b>Interview route for administrators</b><span>What you do in IT today, under its security name, with a proof and a question for each.</span><em>20 min</em></a>
+            <a class="so-row" href="#studio"><b>Report Clinic</b><span>Write a finding and get sourced notes in the margin: a vague title, a severity without evidence, a fix nobody can carry out.</span><em>10 min</em></a>
+            <a class="so-row" href="#check"><b>Threat Sense Check</b><span>20 calls, solid move or red flag. Shows which programs close your gaps.</span><em>4 min</em></a>
+            <a class="so-row" href="#kit"><b>Staff training kit</b><span>One practical hour for your own firm, about reporting early and never about blame.</span><em></em></a>
           </div>
         </div>
       </section>
@@ -124,8 +128,8 @@
 
       <section class="lp-section alt" id="labs">
         <div class="ui-wrap">
-          <h2 class="lp-h">Labs you can try right now</h2>
-          <p class="lp-sub">No account, nothing to install, nothing real touched: six simulated targets you attack and then fix. Estimate how fast stolen passwords crack, map a network with Nmap, get past a login with SQL injection, make a stored XSS proof fire, read another customer&rsquo;s invoice, and forge a JSON Web Token.</p>
+          <h2 class="lp-h">Six labs: break it, then close it</h2>
+          <p class="lp-sub">No account, nothing to install, nothing real touched. Each lab ends with the repair and the same test again, so you can show that the hole is closed.</p>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="SoftOpSec.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
         </div>
       </section>
@@ -134,6 +138,7 @@
         <div class="ui-wrap">
           <h2 class="lp-h">Learn from real breaches</h2>
           <p class="lp-sub">Twenty-four public incidents, from Equifax and SolarWinds to MOVEit, Change Healthcare and the xz utils backdoor: the way in, what failed, what it cost, and the lesson, checked against official reports.</p>
+          <div class="so-path"><anvil-component type="SoftOpSec.Components.AttackMap" name="attackmap"></anvil-component></div>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="SoftOpSec.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
           <a class="ui-btn" href="#cases"><i class="ic ic-book"></i>All case files</a>
         </div>
@@ -169,14 +174,14 @@
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow">
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>The whole course is free: every program, lab, drill, exam and certificate, plus three practice machines and two alert shifts. Five more machines, six long shifts and the staff training kit belong to lifetime access, one payment of $39 without a subscription. Until the shop opens, everything is open to everyone, and accounts made before then keep it all.</p></details>
           <details class="lp-faq"><summary>I know nothing about security or networking. Can I start here?</summary><p>Yes. Foundations starts from zero: how networks, Linux and Windows, and cryptography work, and the vocabulary every security conversation uses. Every new term is explained the first time it appears. Then the course goes as deep as a professional needs.</p></details>
           <details class="lp-faq"><summary>Is this legal? Am I learning to hack?</summary><p>You are learning how attacks work so you can find and fix weaknesses, which is what penetration testers, security engineers and defenders do. Testing anything you don&rsquo;t own without written permission is a crime in most countries. The first module covers the law, scope and rules of engagement, every lab here is simulated, and the Library points to legal practice platforms.</p></details>
           <details class="lp-faq"><summary>Will this get me a job in cybersecurity?</summary><p>It gives you the knowledge, the vocabulary and the judgement interviewers test, plus a verifiable certificate. Employers also look for hands-on proof: the last program shows how to build a home lab, practise on legal platforms, choose an industry certification such as Security+ or OSCP, and talk about your work.</p></details>
           <details class="lp-faq"><summary>Is this just phishing awareness training?</summary><p>No. Social engineering is one program among ten, taught as an attack technique with the defenses that actually work. Most of the course is technical: recon, scanning, web application security, Active Directory, cloud, exploit basics, detection and response.</p></details>
           <details class="lp-faq"><summary>What about AI?</summary><p>AI writes convincing phishing, speeds up exploit work and helps defenders triage. It also brings new weaknesses: prompt injection and over-trusted AI agents. A full module covers the OWASP Top 10 for LLM applications and what is real versus hype.</p></details>
           <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all ten programs take about five months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
-          <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources: OWASP, NIST, MITRE ATT&amp;CK, CISA and NCSC advisories, vendor post-mortems, court and regulator documents, and the researchers who found the bugs. Every module lists its sources and the Library links to the originals.</p></details>
+          <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources: OWASP, NIST, MITRE ATT&amp;CK, CISA and NCSC advisories, vendor post-mortems, court and regulator documents, and the researchers who found the bugs. Every module lists its sources and the Library links to the originals. The practice systems, companies and people are invented.</p></details>
         </div>
       </section>
 

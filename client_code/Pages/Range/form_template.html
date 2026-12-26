@@ -1,0 +1,34 @@
+<anvil-form layout="SoftOpSec.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="so-page">
+      <header class="ui-wrap so-head">
+        <a class="so-back" anvil:dom-node="back" href="#practice"><i class="ic ic-back"></i><span anvil:dom-node="back_text">Practice</span></a>
+        <h1 anvil:dom-node="h1"></h1>
+        <p class="lead" anvil:dom-node="lead"></p>
+        <p class="small muted" anvil:dom-node="meta"></p>
+      </header>
+      <div class="ui-wrap so-body">
+        <anvil-component type="SoftOpSec.Components.RangeStage" name="stage"></anvil-component>
+        <div class="so-gate" anvil:name="permission_box">
+          <h2>First the permission, then the machine</h2>
+          <p>Every test starts with a signed paper. The short lesson takes ten minutes, ends with six cases, and opens all practice machines.</p>
+          <a class="ui-btn primary lg" href="#permission"><i class="ic ic-arrow"></i>Start the lesson</a>
+        </div>
+        <div class="so-gate" anvil:name="lifetime_box">
+          <h2 anvil:dom-node="gate_h"></h2>
+          <p>This one belongs to lifetime access: one payment, no subscription. The course, three machines and two shifts stay free.</p>
+          <div class="ui-row">
+            <anvil-component type="Button" name="offer_button" prop:text="See what is included" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <a class="ui-btn" href="#practice">Free practice</a>
+          </div>
+        </div>
+        <div class="so-gate" anvil:name="missing_box">
+          <h2>That exercise doesn&rsquo;t exist</h2>
+          <p>It may have been renamed.</p>
+          <a class="ui-btn primary" href="#practice">All practice</a>
+        </div>
+        <p class="so-join" anvil:name="join_line">You&rsquo;re practising as a visitor. <a href="#auth/signup">Make a free account</a> and this result is saved in it.</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

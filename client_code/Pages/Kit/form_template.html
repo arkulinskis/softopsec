@@ -1,0 +1,37 @@
+<anvil-form layout="SoftOpSec.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="so-page so-kit">
+      <header class="ui-wrap so-head">
+        <a class="so-back" href="#practice"><i class="ic ic-back"></i><span>Practice</span></a>
+        <h1>One practical hour for your staff</h1>
+        <p class="lead">A session you can run yourself: what to say, minute by minute, eight mail cards for the table, a handout and the mail for the day after. It is about reporting early, never about blame.</p>
+      </header>
+      <div class="ui-wrap so-body">
+        <div class="so-two">
+          <div>
+            <h2>The hour</h2>
+            <anvil-component type="RepeatingPanel" name="agenda_panel" prop:item_template="SoftOpSec.Items.AgendaRow" prop:role='["nd-rows", "so-agenda"]'></anvil-component>
+          </div>
+          <div>
+            <h2>Why it is built this way</h2>
+            <p>Training alone changes little. A study with 19,500 hospital staff over eight months measured a difference of about 2 percent. So this hour doesn&rsquo;t try to make anyone perfect. It practises two things that help: telling somebody quickly, and calling back before money moves.</p>
+            <p class="small muted so-src">Sources: <a anvil:dom-node="s0" target="_blank" rel="noopener"></a>, <a anvil:dom-node="s1" target="_blank" rel="noopener"></a>, <a anvil:dom-node="s2" target="_blank" rel="noopener"></a></p>
+            <div class="so-form-k">
+              <label class="ui-field"><span>Name of the firm</span><anvil-component type="TextBox" name="org_box" prop:placeholder="Your firm"></anvil-component></label>
+              <label class="ui-field"><span>Who people report to</span><anvil-component type="TextBox" name="contact_box" prop:placeholder="Name and phone, or a mailbox"></anvil-component></label>
+              <label class="ui-field"><span>Date of the session</span><anvil-component type="TextBox" name="date_box" prop:type="date"></anvil-component></label>
+              <anvil-component type="Button" name="build_button" prop:text="Make my kit" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Label" name="paid_line" prop:text="Part of lifetime access. The plan of the hour on the left is free to use." prop:role='["fine-print"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+        <section class="so-docs" anvil:name="docs_box" aria-live="polite">
+          <div class="ui-row so-noprint"><h2>Your kit</h2>
+            <anvil-component type="Button" name="print_button" prop:text="Print everything" prop:role='["btn", "ic-print"]'></anvil-component>
+            <anvil-component type="Button" name="download_button" prop:text="Download as text" prop:role='["btn", "ic-download"]'></anvil-component></div>
+          <div anvil:dom-node="docs"></div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
