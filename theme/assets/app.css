@@ -1853,4 +1853,4 @@ button.so-part { cursor: pointer; } button.so-part:hover { border-color: var(--c
 @media print { .ui-header, .ui-footer, .ui-tabbar, .so-noprint, .so-kit .so-head, .so-kit .so-two { display: none !important; } .so-sheet { break-after: page; padding: 0; background: none; } .so-paper-cards { break-after: page; } }
 .so-now-side h3 a { display: inline-block; padding-block: 4px; }
 .anvil-role-so-drills { margin-top: 8px; }
-.so-prac details > summary, details:has(> .anvil-role-so-drills) > summary, details:has(.anvil-role-so-drills) > summary { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; min-height: 32px; }
+.so-pair details > summary { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; min-height: 32px; }

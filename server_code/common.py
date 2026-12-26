@@ -120,13 +120,18 @@ def rate_limited(key, limit, seconds):
     return False
 
 
+def _setting(key):
+    """The row of a setting. Tolerates a second row with the same key (two first visits at once used to make one)."""
+    return next(iter(app_tables.app_settings.search(key=key)), None)
+
+
 def get_setting(key, default=None):
-    row = app_tables.app_settings.get(key=key)
+    row = _setting(key)
     return default if row is None else row["value"]
 
 
 def set_setting(key, value):
-    row = app_tables.app_settings.get(key=key)
+    row = _setting(key)
     if row is None:
         app_tables.app_settings.add_row(key=key, value=value)
     else:
