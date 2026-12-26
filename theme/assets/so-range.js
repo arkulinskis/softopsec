@@ -108,7 +108,7 @@
     return h('div', { c: 'so-form' }, h('p', null, r.detail),
       h('fieldset', { c: 'lab-seg' }, h('legend', null, 'If this is a problem: how serious?'), v.severities.map(function (s) { return h('label', null, h('input', { type: 'radio', name: 'so-sev-' + r.id, value: s, checked: d.sev === s, 'data-f': 'sev-' + r.id + s, on: { change: function () { d.sev = s; } } }), s); })),
       h('label', { c: 'ui-field', 'for': id }, h('span', null, 'What could happen because of it?'), h('textarea', { id: id, rows: 2, maxlength: 600, value: d.note, 'data-f': id, on: { input: function (e) { d.note = e.target.value; } } })),
-      h('div', { c: 'ui-row' }, btn(f ? 'Update my finding' : 'Report this line', function () { go('bookmark', { row: r.id, sev: d.sev, note: d.note }, function () { ui.row = ''; }); }, 'primary sm', 'rep-' + r.id, 'bookmark'),
+      h('div', { c: 'ui-row' }, btn(f ? 'Update my finding' : 'Report this line', function () { go('flag', { row: r.id, sev: d.sev, note: d.note }, function () { ui.row = ''; }); }, 'primary sm', 'rep-' + r.id, 'bookmark'),
         h('span', { c: 'small muted' }, 'If it is fine, just close it.')));
   }
 
@@ -178,12 +178,12 @@
     return [h('div', { c: 'so-sums', role: 'status' }, h('div', { c: v.cost > v.budget ? 'over' : '' }, h('b', null, v.cost.toLocaleString('en-US')), h('span', null, 'of ' + v.budget.toLocaleString('en-US') + ' euros')), h('div', { c: v.hours > v.budget_hours ? 'over' : '' }, h('b', null, v.hours), h('span', null, 'of ' + v.budget_hours + ' hours')),
         h('div', null, h('b', null, v.open), h('span', null, 'of 8 rooms still reached')), h('div', null, h('b', null, v.days), h('span', null, v.days === 1 ? 'day to recover' : 'days to recover'))),
       h('p', { c: 'so-way' }, h('b', null, 'The easiest way in: '), v.way_text.join(', then ') + '.'),
-      h('div', { c: 'so-two so-office' }, h('div', null, h('h3', null, 'Choose what to do'), h('div', { c: 'nd-rows so-meas' }, v.measures.map(function (m) {
+      h('div', { c: 'ui-row' }, btn(v.done ? 'Score this plan again' : 'This is my plan', function () { go('finish'); }, 'primary', 'fin', 'check'), v.hint ? null : btn('Which one helps most now?', function () { go('hint'); }, '', 'hint', 'bulb'), plan.length ? btn('Clear', function () { go('set', { plan: [] }); }, 'ghost', 'clr') : null),
+      v.hint ? h('p', { c: 'so-hint', role: 'status' }, 'Worth most right now: ', h('b', null, v.hint.label), '.') : null,
+      v.done ? h('div', { c: 'so-chain', role: 'status' }, h('p', null, 'Your plan leaves ' + v.left + '% of the risk in this model. The best plan inside the budget leaves ' + v.best + '%.'), docButtons('hardening-plan.md', v.report)) : null,
+      h('div', { c: 'nd-rows so-meas' }, v.measures.map(function (m) {
         return h('label', { c: m.on ? 'on' : '' }, h('input', { type: 'checkbox', checked: m.on, 'data-f': 'm-' + m.id, on: { change: function (e) { flip(m.id, e.target.checked); } } }), h('span', null, h('b', null, m.label), h('small', null, m.text)), h('em', null, (m.cost ? m.cost.toLocaleString('en-US') + ' €' : 'free') + ', ' + m.hours + ' h'));
-      }))), h('div', { c: 'so-rooms' }, h('h3', null, 'How easily an intruder gets there'), v.rooms.map(function (r) { return meter(r.name, r.pct, r.open ? 'hot' : 'cool'); }), h('p', { c: 'small muted' }, 'Orange rooms count as reached (10% or more). A simplified model with invented prices and chances: it shows which doors matter, not the risk of a real office.'),
-        v.hint ? h('p', { c: 'so-hint', role: 'status' }, ic('bulb'), ' Worth most right now: ', h('b', null, v.hint.label), '.') : btn('Which one helps most now?', function () { go('hint'); }, 'sm', 'hint', 'bulb'),
-        h('div', { c: 'ui-row' }, btn(v.done ? 'Score this plan again' : 'This is my plan', function () { go('finish'); }, 'primary', 'fin', 'check'), plan.length ? btn('Clear', function () { go('set', { plan: [] }); }, 'ghost', 'clr') : null),
-        v.done ? h('div', { c: 'so-chain', role: 'status' }, h('p', null, 'Your plan leaves ' + v.left + '% of the risk in this model. The best plan inside the budget leaves ' + v.best + '%.'), docButtons('hardening-plan.md', v.report)) : null))];
+      })), h('div', { c: 'so-rooms' }, h('h3', null, 'How easily an intruder gets there'), v.rooms.map(function (r) { return meter(r.name, r.pct, r.open ? 'hot' : 'cool'); }), h('p', { c: 'small muted' }, 'Orange rooms count as reached (10% or more). A simplified model with invented prices and chances: it shows which doors matter, not the risk of a real office.'))];
   };
 
   /* ---------------------------------------------------------------- inbox */
@@ -276,7 +276,7 @@
   };
 
   SO.mount = function (el, view, act) {
-    var ui = { draft: {} }, dead = false, busy = false, tick = 0, root = h('div', { c: 'so so-' + view.kind });
+    var ui = { draft: {} }, dead = false, busy = false, tick = 0, root = h('div', { c: 'so k-' + view.kind });
     el.textContent = ''; el.appendChild(root);
     function re() {
       var a = document.activeElement, f = a && root.contains(a) && a.getAttribute('data-f'), y = window.scrollY;

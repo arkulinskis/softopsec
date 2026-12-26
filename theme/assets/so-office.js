@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var SO = window.SO = window.SO || {};
-  var AT = { street: [-7, 0.4], mail: [-3.2, -2.9], gate: [-3.2, 0], wifi: [-3.2, 2.9], desks: [0.5, -1.5], files: [0.5, 2], money: [4.2, -2.9], admin: [4.2, 0], backup: [4.2, 2.9] };
+  var AT = { street: [-6.6, 0.2], mail: [-3.2, -2.9], gate: [-3.2, 0], wifi: [-3.2, 2.9], desks: [0.5, -1.5], files: [0.5, 2], money: [4.2, -2.9], admin: [4.2, 0], backup: [4.2, 2.9] };
   var SIZE = { mail: [2.1, 1.9], gate: [2.1, 1.7], wifi: [2.1, 1.9], desks: [2.9, 2.9], files: [2.9, 2.2], money: [2.1, 1.9], admin: [2.1, 1.7], backup: [2.1, 1.9] };
   var NAME = { street: 'Outside', mail: 'Mail', gate: 'Remote access', wifi: 'Wi-Fi', desks: 'Desks', files: 'Files', money: 'Payments', admin: 'Admin', backup: 'Backups' };
 
@@ -30,7 +30,7 @@
       sun.position.set(-5, 11, 7); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 4; sun.shadow.bias = -.0006;
       Object.assign(sun.shadow.camera, { left: -10, right: 9, top: 8, bottom: -8, near: 1, far: 30 }); S.add(hemi, sun);
       /* ground: pavement outside, the office slab with outer walls cut low */
-      box(3, .12, 9.4, -7, -.06, 0, M.ground); box(11, .24, 9.4, .55, -.12, 0, M.ground);
+      box(2.6, .12, 9.4, -6.4, -.06, 0, M.ground); box(11, .24, 9.4, .55, -.12, 0, M.ground);
       box(11, .75, .12, .55, .37, -4.64, M.wall); box(.12, .75, 9.4, 6.05, .37, 0, M.wall); box(11, .3, .12, .55, .15, 4.64, M.wall);
       box(.12, .75, 2.4, -4.95, .37, -3.5, M.wall); box(.12, .75, 1.6, -4.95, .37, -1.45 + .1, M.wall); box(.12, .75, 1.2, -4.95, .37, 1.45, M.wall); box(.12, .75, .9, -4.95, .37, 4.25, M.wall);
       Object.keys(SIZE).forEach(function (k) {
@@ -71,12 +71,12 @@
         at('admin', function (x, z) { box(.85, .06, .42, x + .3, .42, z - .5, M.ink); box(.7, .3, .04, x + .3, .2, z - .5, M.muted); box(.4, .28, .03, x + .3, .62, z - .58, M.ink); });
         at('backup', function (x, z) { box(.8, .8, .6, x + .4, .48, z - .5, M.ink); var w = new T.Mesh(new T.TorusGeometry(.15, .035, 8, 20), M.muted); w.position.set(x + .4, .5, z - .18); group.add(w); });
         at('money', function (x, z) { [0, 1, 2].forEach(function (i) { var c = new T.Mesh(new T.CylinderGeometry(.17, .17, .1 + i * .12, 20), M.muted); c.position.set(x + .05 + i * .36, .14 + i * .06, z - .55); c.castShadow = true; group.add(c); }); });
-        box(.08, 1.9, .08, -7.9, .95, -3.4, M.muted); box(.5, .06, .12, -7.7, 1.9, -3.4, M.muted);   // street lamp
+        box(.08, 1.9, .08, -7.4, .95, -3.6, M.muted); box(.5, .06, .12, -7.2, 1.9, -3.6, M.muted);   // street lamp
       }
       function label(k) {
         var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 512; c.height = 112;
         var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
-        var s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false })), w = ctx.small ? 2.7 : 2.05;
+        var s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false })), w = ctx.small ? 3.1 : 2.45;
         s.scale.set(w, w * 112 / 512, 1); s.position.set(AT[k][0], k === 'street' ? 1.55 : .42, AT[k][1] + (SIZE[k] ? SIZE[k][1] / 2 - .02 : 0)); s.renderOrder = 5; group.add(s);
         labels.push({ k: k, paint: function (hot) {
           g.clearRect(0, 0, 512, 112); g.font = '600 54px "IBM Plex Sans", system-ui, sans-serif'; var tw = Math.min(480, g.measureText(NAME[k]).width);
@@ -120,16 +120,24 @@
           u += dt * 1.5; if (u > wayLen + 2.6) u = 0;   // walks the way, waits, starts again
           for (var k in doors) { var d = doors[k]; d.open += (d.to - d.open) * Math.min(1, dt * 5); d.leaf.color.lerp(d.col, Math.min(1, dt * 5)); }
           for (k in tiles) tiles[k].mat.color.lerp(tiles[k].to, Math.min(1, dt * 5));
-          group.rotation.y = Math.sin(t * .18) * .07; pose();
+          group.rotation.y = Math.sin(t * .18) * .04; pose();
         },
         pick: function (m) { if (m.userData.room && onPick) onPick(m.userData.room); },
         resize: function (w, h) {
-          var a = w / h, d = a > 1.5 ? 15.5 : a > 1.15 ? 18.5 : a > .85 ? 23 : 29; ctx.camera.position.set(-d * .16, d * .74, d * .68); ctx.camera.lookAt(-.6, 0, .25);
+          // stand back until the whole office fits into the free part of the picture (--so-left: the share kept clear for text)
+          var cam = ctx.camera, f = parseFloat(getComputedStyle(el).getPropertyValue('--so-left')) || 0, d = 18, b, v = new T.Vector3(), narrow = w / h < 1.25;
+          cam.clearViewOffset();
+          for (; d < 90; d += 1.2) {
+            cam.position.set(-d * (narrow ? .2 : .34), d * .64, d * .68); cam.lookAt(-.3, 0, 0); cam.updateMatrixWorld(); b = [9, -9, 9, -9];
+            [[-7.7, 0, -4.7], [-7.7, 0, 4.7], [6.1, 0, 4.7], [6.1, .8, -4.7], [-5, .8, -4.7], [6.1, 0, -4.7]].forEach(function (p) { v.fromArray(p).project(cam); b[0] = Math.min(b[0], v.x); b[1] = Math.max(b[1], v.x); b[2] = Math.min(b[2], v.y); b[3] = Math.max(b[3], v.y); });
+            if ((b[1] - b[0]) / 2 < (1 - f) * .95 && (b[3] - b[2]) / 2 < .92) break;
+          }
+          cam.setViewOffset(w, h, ((b[0] + b[1]) / 2 - f) / 2 * w, -(b[2] + b[3]) / 4 * h, w, h);
         },
         dispose: function () { mo.disconnect(); if (mq.removeEventListener) mq.removeEventListener('change', retint); }
       };
     }
-    H = window.ND.stage(el, { build: build, fov: 34, camera: [-2.4, 11, 10], look: [-.6, 0, .25] });
+    H = window.ND.stage(el, { build: build, fov: 20, camera: [-2.4, 11, 10], look: [-.6, 0, .25] });
     return { set: function (st) { if (dead) return; state = st; if (live) live(st); }, destroy: function () { dead = true; if (H) H.dispose(); } };
   };
 })();
