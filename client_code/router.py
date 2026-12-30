@@ -33,6 +33,7 @@ PAGES = {
     "check": (None, "Threat Sense Check"),
     "studio": (None, "Report Clinic"),
     "loop": ("user", "Engagement Day"),
+    "audio": (None, "Listen to the course"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
     "practice": (None, "Practice"),
@@ -104,6 +105,9 @@ def _form(name, args=()):
     if name == "plan":
         from .Pages.Plan import Plan
         return Plan
+    if name == "audio":
+        from .Pages.Audio import Audio
+        return Audio
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile
