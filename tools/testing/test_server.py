@@ -608,7 +608,7 @@ if "legal_server" in M:
 PUBLIC = {"range_open", "range_act", "practice_hub", "list_stories", "office_example", "my_office", "kit_outline", "kit_build", "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
-          "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm", "recordings_page", "recordings_all", "recording_link",}
+          "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm", "recordings_page", "recordings_all", "recording_link", "principle_for", "principles_all",}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

@@ -12,7 +12,7 @@ PRICE = 39
 APP_NAME = "SoftOpSec"
 FREE = ["The whole course: 10 programs, exams and certificates", "The six labs, with the fix and the proof", "Three practice machines and two alert shifts",
         "The office, the inboxes, log drills, breach stories and the interview route"]
-PAID = ["164 recordings: the course read aloud, 9 hours",
+PAID = ["214 recordings: the course read aloud, 10 hours",
         "Five more practice machines, from remote access to a Windows directory", "Six long alert shifts: 60 simulated minutes, 22 alerts each",
         "The staff training kit: plan, speaker notes, cards, handout and mail"]
 CAPS = {}
